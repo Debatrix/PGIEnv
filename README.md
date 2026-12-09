@@ -147,16 +147,14 @@ Environment loading requirements are exposed as formal **contracts** (scene type
 
 ## 📊 PGI Benchmark
 
-The PGI Benchmark contains **110 tasks** across a 2×2 split of **task length × difficulty**:
+The PGI Benchmark ships **84 curated tasks** in a single `examples` set, doubling as high-quality references for authoring new tasks:
 
 | Eval set | Tasks | Description |
 | -------- | ----- | ----------- |
-| `short_simple` | 21 | Single subtask, single state change |
-| `short_hard` | 18 | Single subtask, multiple preconditions |
-| `long_simple` | 37 | Chained subtasks, simple goals |
-| `long_hard` | 34 | Chained subtasks, multiple preconditions |
+| `examples` | 84 | Curated single- and multi-subtask composites spanning all task types |
+| `smoke_test` | 1 | Single verified task for a runnable smoke evaluation |
 
-Tasks span four indoor scene types (kitchen, bathroom, bedroom, living room) and four functional families: **organizing, cleaning, slicing, heat processing**. Expert reference paths range from 4.0 steps (`short_simple`) to 41.4 steps (`long_hard`). Each episode interleaves task execution with agent-driven EQA: **15 questions** are generated and evaluated at the end of the episode (interval probing is configurable), with a step limit of 50 (short) / 100 (long).
+Tasks span four indoor scene types (kitchen, bathroom, bedroom, living room) and four functional families: **organizing, cleaning, slicing, heat processing**. Expert reference paths ship with each task. Each episode interleaves task execution with agent-driven EQA: **15 questions** are generated and evaluated at the end of the episode (interval probing is configurable), with a configurable step limit.
 
 ### EQA Question Categories
 
@@ -252,7 +250,7 @@ The runtime loads ALFRED trajectories from `pgibench/envs/pgi_alfred/data/json_2
 git clone https://huggingface.co/datasets/EmbodiedBench/EB-ALFRED pgibench/envs/pgi_alfred/data/json_2.1.0
 ```
 
-Evaluation tasks live in `pgibench/envs/pgi_alfred/data/tasks/<eval_set>/<task_id>/task.yaml` and **ship with the repository**: the full PGI Benchmark task sets used in the paper — `short_simple` (21), `short_hard` (18), `long_simple` (37), `long_hard` (34) — plus a `smoke_test` set (one verified task) as a runnable example. Precomputed navigation layouts used at runtime ship under `pgibench/envs/pgi_alfred/gen/layouts/`.
+Evaluation tasks live in `pgibench/envs/pgi_alfred/data/tasks/<eval_set>/<task_id>/task.yaml` and **ship with the repository**: the curated `examples` benchmark set (84 quality-checked tasks), plus a `smoke_test` set (one verified task) as a runnable example. Precomputed navigation layouts used at runtime ship under `pgibench/envs/pgi_alfred/gen/layouts/`.
 
 ### Start Headless Server
 
@@ -325,7 +323,7 @@ Evaluation is configured via `pgibench/configs/pgi-alf.yaml` plus Hydra CLI over
 | `model_type`            | `remote`                                         | `remote` (API), `custom` (locally hosted via `server_url`)                  |
 | `down_sample_ratio`     | `1`                                              | Dataset fraction. Use `0.1` for debugging                                   |
 | `language_only`         | `False`                                          | Text-only mode (no visual input)                                            |
-| `eval_sets`             | `['short_simple','short_hard','long_simple','long_hard']` | Eval sets to run (each is a directory under `data/tasks/`)          |
+| `eval_sets`             | `['examples']`                                   | Eval sets to run (each is a directory under `data/tasks/`)          |
 | `chat_history`          | `True`                                           | Multi-turn interaction history                                              |
 | `image_history_keep`    | `5`                                              | Image sliding-window size for act prompts (negative = keep all)             |
 | `eqa_image_history_keep`| `5`                                              | Independent image window for EQA answering (negative = keep all)            |

@@ -1,0 +1,228 @@
+schema_version: 2
+task_id: Bedroom327-114-ready-for-bed
+task_type: composite
+eval_set: examples
+instructions:
+  macro: I'm ready for bed and want the room dark and the clutter off the nightstand
+    — could you switch off the desk lamp and tuck the CD and key chain into the drawer?
+    The cell phone can go on the desk. That would let me wind down properly.
+  micro: turn off the desk lamp; open the drawer; put the CD in the drawer; put the
+    key chain in the drawer; put the cell phone on the desk.
+scene:
+  floor_plan: FloorPlan327
+  scene_num: 327
+  room_type: Bedroom
+  random_spawn:
+    seed: 114
+    object_counts:
+      CD: 1
+      KeyChain: 1
+      CellPhone: 1
+    distractors:
+      Newspaper: 2
+      Book: 1
+      AlarmClock: 2
+      Laptop: 1
+      Pencil: 1
+      CreditCard: 1
+    min_free:
+      Drawer: 3
+      Desk: 1
+  object_poses:
+  - objectName: AlarmClock_f169cd1d(Clone)_random_copy_0
+    position:
+      x: 1.26000118
+      y: 0.9113732
+      z: 0.184188426
+    rotation:
+      x: 0.0
+      y: 270.000153
+      z: 0.0
+  - objectName: Book_730875e1
+    position:
+      x: -1.3946625
+      y: 0.6986668
+      z: -2.046
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: KeyChain_4d1a2868
+    position:
+      x: 1.26
+      y: 0.9128831
+      z: -0.249102175
+    rotation:
+      x: 0.0
+      y: 270.000153
+      z: 0.0
+  - objectName: BaseballBat_ccf551d5
+    position:
+      x: 1.43671393
+      y: 0.636
+      z: 1.985
+    rotation:
+      x: 21.8824062
+      y: 0.0
+      z: 0.0
+  - objectName: BasketBall_5856c7ec
+    position:
+      x: 1.27078664
+      y: 0.12
+      z: -1.29005468
+    rotation:
+      x: 0.0
+      y: 345.557465
+      z: 0.0
+  - objectName: Pencil_affb30a7
+    position:
+      x: 1.26000082
+      y: 0.9167806
+      z: 0.0397582352
+    rotation:
+      x: 0.0
+      y: 270.000153
+      z: 0.0
+  - objectName: CellPhone_7274698b
+    position:
+      x: -1.64510024
+      y: 0.700106263
+      z: -1.610656
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: CreditCard_40e73bd4
+    position:
+      x: -0.00390809774
+      y: 0.5767059
+      z: -2.31859
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Laptop_cdb35848
+    position:
+      x: -1.443465
+      y: 0.6091408
+      z: -0.2235784
+    rotation:
+      x: 0.0
+      y: -3.756604e-05
+      z: 0.0
+  - objectName: Pillow_6257ee32
+    position:
+      x: -1.20307672
+      y: 0.7137597
+      z: 0.337641031
+    rotation:
+      x: 0.0
+      y: -3.756604e-05
+      z: 0.0
+  - objectName: Boots_d4663af8
+    position:
+      x: 1.28801286
+      y: 0.0006439388
+      z: -0.9610129
+    rotation:
+      x: 0.0101616178
+      y: 177.9129
+      z: 359.993683
+  - objectName: Pen_5b90d568
+    position:
+      x: 1.15934241
+      y: 0.3889489
+      z: -0.2422019
+    rotation:
+      x: 0.0
+      y: 270.000153
+      z: 0.0
+  - objectName: AlarmClock_f169cd1d
+    position:
+      x: 1.19289446
+      y: 0.383373171
+      z: -0.3866322
+    rotation:
+      x: 0.0
+      y: 270.000153
+      z: 0.0
+  - objectName: CD_20bef21f
+    position:
+      x: 1.32710552
+      y: 0.382902771
+      z: -0.09777212
+    rotation:
+      x: 0.0
+      y: 270.000153
+      z: 0.0
+  - objectName: Bowl_a179d6ba
+    position:
+      x: 1.29355371
+      y: 0.38308087
+      z: 0.191088378
+    rotation:
+      x: 0.0
+      y: 270.000153
+      z: 0.0
+  object_toggles:
+  - objectType: CellPhone
+    isOn: false
+  - objectType: Laptop
+    isOn: false
+  - objectType: LightSwitch
+    isOn: true
+  - objectType: DeskLamp
+    isOn: true
+  init_action:
+    action: TeleportFull
+    x: 0.0
+    y: 0.9009992
+    z: 0.0
+    rotation: 0.0
+    horizon: 0.0
+    standing: true
+  dirty_and_empty: false
+pddl_params:
+  object_target: ''
+  parent_target: ''
+  mrecep_target: ''
+  toggle_target: DeskLamp
+  object_sliced: false
+  subtasks:
+  - task_type: toggle_object_off
+    pddl_params:
+      object_target: ''
+      parent_target: ''
+      mrecep_target: ''
+      toggle_target: DeskLamp
+      object_sliced: false
+  - task_type: open_receptacle
+    pddl_params:
+      object_target: ''
+      parent_target: Drawer
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: pick_and_place_simple
+    pddl_params:
+      object_target: CD
+      parent_target: Drawer
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: pick_and_place_simple
+    pddl_params:
+      object_target: KeyChain
+      parent_target: Drawer
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: pick_and_place_simple
+    pddl_params:
+      object_target: CellPhone
+      parent_target: Desk
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+completion:
+  mode: all

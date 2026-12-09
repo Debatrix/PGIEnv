@@ -1,0 +1,206 @@
+schema_version: 2
+task_id: LivingRoom218-107-evening-in
+task_type: composite
+eval_set: examples
+instructions:
+  macro: I'm settling in for a quiet evening and want the living room ready — could
+    you switch on the floor lamp and bring the laptop over? The credit card can go
+    in the drawer and the newspaper on the sofa. It would make the room feel calm
+    and tidy.
+  micro: turn on the floor lamp; open the drawer; put the credit card in the drawer;
+    put the newspaper on the sofa; bring the laptop to the floor lamp to read it.
+scene:
+  floor_plan: FloorPlan218
+  scene_num: 218
+  room_type: LivingRoom
+  random_spawn:
+    seed: 107
+    object_counts:
+      CreditCard: 1
+      Newspaper: 1
+      Laptop: 1
+    distractors:
+      CellPhone: 1
+      Vase: 2
+      KeyChain: 2
+      RemoteControl: 1
+      Pillow: 1
+      Book: 1
+    min_free:
+      Drawer: 2
+      Sofa: 1
+  object_poses:
+  - objectName: KeyChain_479327d9(Clone)_random_copy_0
+    position:
+      x: 1.0345
+      y: 0.983593047
+      z: 4.337316
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Box_d7ca8ed6
+    position:
+      x: -5.885833
+      y: 0.977974534
+      z: 5.57538843
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: CellPhone_fa8249c9
+    position:
+      x: -2.46662712
+      y: 0.5344118
+      z: 2.65477967
+    rotation:
+      x: 0.0
+      y: 38.00194
+      z: 0.0
+  - objectName: WateringCan_c192383b
+    position:
+      x: 0.8299264
+      y: -0.00101917982
+      z: 2.339594
+    rotation:
+      x: 0.0007589513
+      y: 45.1253052
+      z: 0.0009456006
+  - objectName: Newspaper_199ec092
+    position:
+      x: -1.30920219
+      y: 0.308666766
+      z: 2.83294272
+    rotation:
+      x: 0.0
+      y: 39.022747
+      z: 0.0
+  - objectName: KeyChain_479327d9
+    position:
+      x: -2.700213
+      y: 0.5317891
+      z: 2.52393436
+    rotation:
+      x: 0.0
+      y: 38.00194
+      z: 0.0
+  - objectName: Plate_0d99fab1
+    position:
+      x: -3.31177449
+      y: 0.5529102
+      z: 1.56086373
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Pillow_76f16fe2
+    position:
+      x: -2.719
+      y: 0.6093162
+      z: 2.768
+    rotation:
+      x: 0.0
+      y: 320.6474
+      z: 0.0
+  - objectName: RemoteControl_2592ccc4
+    position:
+      x: -5.26955748
+      y: 0.78808254
+      z: 4.46796751
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: CreditCard_9f46cbc0
+    position:
+      x: 0.732
+      y: 0.5493121
+      z: 6.38268328
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Laptop_4dbc7255
+    position:
+      x: -5.63932276
+      y: 0.78471905
+      z: 4.68945169
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Statue_4a123fac
+    position:
+      x: -1.72354293
+      y: 0.3236745
+      z: 2.507604
+    rotation:
+      x: 0.0
+      y: 39.022747
+      z: 0.0
+  object_toggles:
+  - objectType: CellPhone
+    isOn: false
+  - objectType: Laptop
+    isOn: false
+  - objectType: Television
+    isOn: false
+  - objectType: DeskLamp
+    isOn: true
+  - objectType: FloorLamp
+    isOn: false
+  - objectType: LightSwitch
+    isOn: true
+  init_action:
+    action: TeleportFull
+    x: -0.5
+    y: 0.9008399
+    z: 4.5
+    rotation: 270.0
+    horizon: 0.0
+    standing: true
+  dirty_and_empty: false
+pddl_params:
+  object_target: ''
+  parent_target: ''
+  mrecep_target: ''
+  toggle_target: FloorLamp
+  object_sliced: false
+  subtasks:
+  - task_type: toggle_object_on
+    pddl_params:
+      object_target: ''
+      parent_target: ''
+      mrecep_target: ''
+      toggle_target: FloorLamp
+      object_sliced: false
+  - task_type: open_receptacle
+    pddl_params:
+      object_target: ''
+      parent_target: Drawer
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: pick_and_place_simple
+    pddl_params:
+      object_target: CreditCard
+      parent_target: Drawer
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: pick_and_place_simple
+    pddl_params:
+      object_target: Newspaper
+      parent_target: Sofa
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: look_at_obj_in_light
+    pddl_params:
+      object_target: Laptop
+      parent_target: ''
+      mrecep_target: ''
+      toggle_target: FloorLamp
+      object_sliced: false
+completion:
+  mode: all

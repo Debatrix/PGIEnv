@@ -1,0 +1,350 @@
+schema_version: 2
+task_id: Kitchen16-101-hot-dinner
+task_type: composite
+eval_set: examples
+instructions:
+  macro: I just got home after a long shift and I'm starving — could you get a hot dinner going? Heat the
+        potato and set it on the counter top, slice the tomato onto the dining table, and set the
+        plate and mug on the dining table with the fork on the counter top. That would turn the
+        evening around.
+  micro: heat the potato in the microwave and put it on the counter top; slice the tomato and put it on the
+        dining table; put the plate on the dining table; put the fork on the counter top; put the mug
+        on the dining table.
+scene:
+  floor_plan: FloorPlan16
+  scene_num: 16
+  room_type: Kitchen
+  random_spawn:
+    seed: 101
+    object_counts:
+      Potato: 1
+      Tomato: 1
+      Plate: 1
+      Fork: 1
+      Mug: 1
+    distractors:
+      Lettuce: 1
+      Egg: 3
+      ButterKnife: 1
+      Spatula: 1
+      Bowl: 1
+      SaltShaker: 1
+    min_free:
+      CounterTop: 2
+      DiningTable: 3
+  object_poses:
+  - objectName: Egg_6cf51d94(Clone)_random_copy_1
+    position:
+      x: 2.8157115
+      y: 0.8084784
+      z: 4.124789
+    rotation:
+      x: 0.0
+      y: 224.999969
+      z: 0.0
+  - objectName: Egg_6cf51d94(Clone)_random_copy_0
+    position:
+      x: -1.15917683
+      y: 1.07150817
+      z: 1.243201
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Pan_c7f7c9bb
+    position:
+      x: 2.893106
+      y: 0.7640797
+      z: 4.307145
+    rotation:
+      x: 0.0
+      y: 134.999969
+      z: 0.0
+  - objectName: Glassbottle_105a13ed
+    position:
+      x: -0.5775822
+      y: 0.817272842
+      z: 1.4148221
+    rotation:
+      x: 0.0
+      y: 90.0
+      z: 0.0
+  - objectName: Knife_2539b087
+    position:
+      x: 1.72186065
+      y: 1.02328861
+      z: 1.73288214
+    rotation:
+      x: 270.104675
+      y: 286.823975
+      z: 0.0
+  - objectName: SoapBottle_a47378fd
+    position:
+      x: 2.22834373
+      y: 0.7631421
+      z: 3.62
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Egg_6cf51d94
+    position:
+      x: 2.67365623
+      y: 0.8084784
+      z: 4.145
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Fork_8af67485
+    position:
+      x: 2.59943748
+      y: 0.7650188
+      z: 3.795
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Potato_a189bfca
+    position:
+      x: 2.451
+      y: 0.8064741
+      z: 3.97
+    rotation:
+      x: 0.0
+      y: 329.9999
+      z: 0.0
+  - objectName: Ladle_8232b75a
+    position:
+      x: 2.976
+      y: 0.803637862
+      z: 4.04421949
+    rotation:
+      x: 0.0
+      y: 269.999939
+      z: 0.0
+  - objectName: Tomato_6be5e93d
+    position:
+      x: 2.26577687
+      y: 1.08056533
+      z: 1.452583
+    rotation:
+      x: 0.0
+      y: 136.999985
+      z: 0.0
+  - objectName: Pot_267fd2ad
+    position:
+      x: 2.116
+      y: 1.0276562
+      z: -1.84
+    rotation:
+      x: 0.0
+      y: 270.0001
+      z: 0.0
+  - objectName: WineBottle_ca02bbc4
+    position:
+      x: 2.53738213
+      y: 1.02780211
+      z: -1.45686913
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Plate_1895c9f9
+    position:
+      x: 1.29036856
+      y: 1.02736247
+      z: -1.66760087
+    rotation:
+      x: 0.0
+      y: 89.99983
+      z: 0.0
+  - objectName: Spatula_87bb090b
+    position:
+      x: -0.544271946
+      y: 1.0424999
+      z: 2.066363
+    rotation:
+      x: 0.0
+      y: 90.0
+      z: 0.0
+  - objectName: PaperTowelRoll_758d0bf4
+    position:
+      x: 2.38672471
+      y: 0.8687557
+      z: 3.93289065
+    rotation:
+      x: 0.0
+      y: 329.9999
+      z: 0.0
+  - objectName: Lettuce_2bc5be8e
+    position:
+      x: 2.76322269
+      y: 0.822627544
+      z: 3.72609138
+    rotation:
+      x: 0.0
+      y: 329.9999
+      z: 0.0
+  - objectName: Apple_dc079739
+    position:
+      x: 2.48771453
+      y: 0.8148228
+      z: 4.20328331
+    rotation:
+      x: 0.0
+      y: 329.9999
+      z: 0.0
+  - objectName: SaltShaker_c2d3cb7a
+    position:
+      x: 2.30256248
+      y: 0.7607765
+      z: 4.145
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: PepperShaker_26395c85
+    position:
+      x: 2.37360549
+      y: 0.7607765
+      z: 3.78764415
+    rotation:
+      x: 0.0
+      y: 224.999969
+      z: 0.0
+  - objectName: ButterKnife_98253f2a
+    position:
+      x: 2.59943748
+      y: 0.7645124
+      z: 4.145
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Bread_7275394e
+    position:
+      x: 2.66223288
+      y: 0.832571
+      z: 3.45569849
+    rotation:
+      x: 0.0
+      y: 329.9999
+      z: 0.0
+  - objectName: Cup_7fa88b29
+    position:
+      x: -0.851217866
+      y: 0.8151458
+      z: 1.181684
+    rotation:
+      x: 0.0
+      y: 90.0
+      z: 0.0
+  - objectName: DishSponge_00fca5a2
+    position:
+      x: -0.851217866
+      y: 0.816120446
+      z: 1.41482222
+    rotation:
+      x: 0.0
+      y: 90.0
+      z: 0.0
+  - objectName: Bowl_b3ba1f80
+    position:
+      x: -0.6696348
+      y: 1.02593422
+      z: 1.94372618
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Spoon_5dd10cb9
+    position:
+      x: 2.79063821
+      y: 1.02800274
+      z: -1.45686913
+    rotation:
+      x: 0.0
+      y: 180.0
+      z: 0.0
+  - objectName: Mug_a04e993b
+    position:
+      x: -0.8038
+      y: 1.07065928
+      z: 0.646000445
+    rotation:
+      x: 0.0
+      y: 89.99983
+      z: 0.0
+  object_toggles:
+  - objectType: Microwave
+    isOn: false
+  - objectType: StoveKnob
+    isOn: false
+  - objectType: StoveKnob
+    isOn: false
+  - objectType: StoveKnob
+    isOn: false
+  - objectType: StoveKnob
+    isOn: false
+  - objectType: CoffeeMachine
+    isOn: false
+  - objectType: LightSwitch
+    isOn: true
+  - objectType: Toaster
+    isOn: false
+  - objectType: Faucet
+    isOn: false
+  init_action:
+    action: TeleportFull
+    x: 1.25
+    y: 0.900999665
+    z: 0.0
+    rotation: 90.0
+    horizon: 0.0
+    standing: true
+  dirty_and_empty: false
+pddl_params:
+  object_target: Potato
+  parent_target: CounterTop
+  mrecep_target: ''
+  toggle_target: ''
+  object_sliced: false
+  subtasks:
+  - task_type: pick_heat_then_place_in_recep
+    pddl_params:
+      object_target: Potato
+      parent_target: CounterTop
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: pick_slice_then_place_in_recep
+    pddl_params:
+      object_target: Tomato
+      parent_target: DiningTable
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: true
+  - task_type: pick_and_place_simple
+    pddl_params:
+      object_target: Plate
+      parent_target: DiningTable
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: pick_and_place_simple
+    pddl_params:
+      object_target: Fork
+      parent_target: CounterTop
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: pick_and_place_simple
+    pddl_params:
+      object_target: Mug
+      parent_target: DiningTable
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+completion:
+  mode: all

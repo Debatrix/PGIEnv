@@ -1,0 +1,314 @@
+schema_version: 2
+task_id: Bedroom326-113-desk-drawer
+task_type: composite
+eval_set: examples
+instructions:
+  macro: The desk area in my room is a mess and the drawer is a good place for the
+    small stuff — could you gather the pens and pencil into it? The credit card can
+    go on the side table and the book on the dining table. That would finally clear
+    the surface.
+  micro: open the drawer; put the two pens in the drawer; put the pencil in the drawer;
+    put the credit card on the side table; put the book on the dining table.
+scene:
+  floor_plan: FloorPlan326
+  scene_num: 326
+  room_type: Bedroom
+  random_spawn:
+    seed: 113
+    object_counts:
+      Pen: 2
+      Pencil: 1
+      CreditCard: 1
+      Book: 1
+    distractors:
+      CellPhone: 2
+      CD: 2
+      AlarmClock: 1
+      Watch: 1
+      Laptop: 1
+      KeyChain: 1
+    min_free:
+      Drawer: 3
+      SideTable: 1
+      DiningTable: 1
+  object_poses:
+  - objectName: CD_f52f155c(Clone)_random_copy_0
+    position:
+      x: -2.916698
+      y: 1.41300833
+      z: -2.19747567
+    rotation:
+      x: 0.0
+      y: 89.99983
+      z: 0.0
+  - objectName: CellPhone_1f80dd7b(Clone)_random_copy_0
+    position:
+      x: -2.76460171
+      y: 0.600742459
+      z: -1.44223917
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Pen_cbcd5e6d(Clone)_random_copy_0
+    position:
+      x: -1.59263062
+      y: 0.6195528
+      z: 0.462641627
+    rotation:
+      x: 0.0
+      y: 270.000366
+      z: 0.0
+  - objectName: Book_4c818726
+    position:
+      x: -2.3076992
+      y: 0.599222958
+      z: -1.16096044
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Laptop_af69458f
+    position:
+      x: -0.784300745
+      y: 0.6141396
+      z: -0.317124069
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: KeyChain_b854204c
+    position:
+      x: -2.979702
+      y: 1.41498864
+      z: -2.86640358
+    rotation:
+      x: 0.0
+      y: 269.999817
+      z: 0.0
+  - objectName: Cloth_9b18bd81
+    position:
+      x: 0.970993042
+      y: -0.00154149532
+      z: -2.404656
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: BaseballBat_7718edb2
+    position:
+      x: -2.982
+      y: 0.015
+      z: -2.698
+    rotation:
+      x: 270.0
+      y: 350.597961
+      z: 0.0
+  - objectName: BasketBall_11d56643
+    position:
+      x: -2.718
+      y: 0.1184585
+      z: -1.925
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Pillow_d4cff861
+    position:
+      x: -0.631999969
+      y: 0.6939142
+      z: -0.8796817
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Pillow_6aec589e
+    position:
+      x: -0.6261245
+      y: 0.650000036
+      z: 0.129896164
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: TennisRacket_8b81f72e
+    position:
+      x: -3.018
+      y: 0.301
+      z: -2.199
+    rotation:
+      x: 19.103323
+      y: 272.232483
+      z: 184.97876
+  - objectName: Pencil_b98eece4
+    position:
+      x: -2.916698
+      y: 1.41888618
+      z: -2.74401188
+    rotation:
+      x: 0.0
+      y: 89.99983
+      z: 0.0
+  - objectName: CreditCard_096e7851
+    position:
+      x: 0.8280909
+      y: 1.14169776
+      z: -2.58631086
+    rotation:
+      x: 0.0
+      y: 270.000183
+      z: 0.0
+  - objectName: Cloth_85b554b9
+    position:
+      x: 0.911633968
+      y: 0.025
+      z: -2.70249653
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: TeddyBear_d565c4f0
+    position:
+      x: -2.64507127
+      y: 0.6247293
+      z: -0.4025734
+    rotation:
+      x: 0.0
+      y: 286.876434
+      z: 0.0
+  - objectName: Pen_cbcd5e6d
+    position:
+      x: 3.08615255
+      y: 0.7973008
+      z: -1.12131548
+    rotation:
+      x: 0.0
+      y: 270.0
+      z: 0.0
+  - objectName: Cloth_83c511c6
+    position:
+      x: 0.705
+      y: -0.00154149532
+      z: -2.75
+    rotation:
+      x: 0.0
+      y: 269.152557
+      z: 0.0
+  - objectName: AlarmClock_0397722d
+    position:
+      x: -1.66226149
+      y: 0.615190148
+      z: 0.503239155
+    rotation:
+      x: 0.0
+      y: 180.000381
+      z: 0.0
+  - objectName: Watch_e31da285
+    position:
+      x: 3.14781022
+      y: 0.791920662
+      z: -0.838971436
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: CellPhone_1f80dd7b
+    position:
+      x: -0.327398479
+      y: 0.616349638
+      z: -0.8796817
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: CD_f52f155c
+    position:
+      x: 3.06451631
+      y: 0.5404085
+      z: -0.43953836
+    rotation:
+      x: 0.0
+      y: 270.000183
+      z: 0.0
+  - objectName: Mug_0fbdf42c
+    position:
+      x: 3.209468
+      y: 0.7907534
+      z: -1.12131548
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Bowl_8c269f0e
+    position:
+      x: -1.3837378
+      y: 0.6135205
+      z: 0.422043175
+    rotation:
+      x: 0.0
+      y: 180.000381
+      z: 0.0
+  object_toggles:
+  - objectType: CellPhone
+    isOn: false
+  - objectType: Laptop
+    isOn: false
+  - objectType: CellPhone
+    isOn: false
+  - objectType: LightSwitch
+    isOn: true
+  - objectType: Lamp
+    isOn: true
+  init_action:
+    action: TeleportFull
+    x: 0.25
+    y: 0.899458051
+    z: 0.0
+    rotation: 90.0
+    horizon: 0.0
+    standing: true
+  dirty_and_empty: false
+pddl_params:
+  object_target: ''
+  parent_target: Drawer
+  mrecep_target: ''
+  toggle_target: ''
+  object_sliced: false
+  subtasks:
+  - task_type: open_receptacle
+    pddl_params:
+      object_target: ''
+      parent_target: Drawer
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: pick_two_obj_and_place
+    pddl_params:
+      object_target: Pen
+      parent_target: Drawer
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: pick_and_place_simple
+    pddl_params:
+      object_target: Pencil
+      parent_target: Drawer
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: pick_and_place_simple
+    pddl_params:
+      object_target: CreditCard
+      parent_target: SideTable
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: pick_and_place_simple
+    pddl_params:
+      object_target: Book
+      parent_target: DiningTable
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+completion:
+  mode: all

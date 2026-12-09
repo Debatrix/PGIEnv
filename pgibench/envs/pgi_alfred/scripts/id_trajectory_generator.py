@@ -135,16 +135,32 @@ def _find_obj_id(thor_env, obj_type, exclude=None):
     return None
 
 
+# Definite-article consistency: a task's GT (and its instruction, "the
+# cabinet") refer to ONE receptacle per type. Resolving independently per
+# subtask can split puts across two instances (one opened earlier, one that
+# spawned closed) and fail mid-task. Memoize one instance per type per run.
+_RECEP_RESOLVE_CACHE = {}
+
+
 def _find_recep_id(thor_env, recep_type):
-    """A receptacle of the given type (prefer visible)."""
+    """A receptacle of the given type (prefer visible); memoized per task run
+    so every subtask resolves the same referent."""
+    if recep_type in _RECEP_RESOLVE_CACHE:
+        return _RECEP_RESOLVE_CACHE[recep_type]
     md = thor_env.last_event.metadata['objects']
+    chosen = None
     for o in md:
         if o['objectType'] == recep_type and o.get('receptacle') and o.get('visible'):
-            return o['objectId']
-    for o in md:
-        if o['objectType'] == recep_type and o.get('receptacle'):
-            return o['objectId']
-    return None
+            chosen = o['objectId']
+            break
+    if chosen is None:
+        for o in md:
+            if o['objectType'] == recep_type and o.get('receptacle'):
+                chosen = o['objectId']
+                break
+    if chosen is not None:
+        _RECEP_RESOLVE_CACHE[recep_type] = chosen
+    return chosen
 
 
 def _open_container_if_closed(thor_env, obj_id, log, idx):
@@ -302,21 +318,62 @@ def _do(thor_env, op, obj_id, idx, log):
     ret = method(obj_id) if obj_id is not None else method()
     _snapshot_rec(thor_env, op, obj_id, ret, idx, log)
 
+    # Target state already achieved: 'open' on an already-open receptacle or
+    # 'close' on an already-closed one fails the raw action, but the goal state
+    # holds. Treat as success instead of leaking a spurious ok:false into the
+    # exec_log (observed on Fridges that spawn open: Kitchen19/Kitchen9 r1).
+    # Same for toggle already in target state (e.g. lamps that default ON).
+    # The raw error is preserved in a 'note' entry (ok:true) so the failed
+    # attempt stays diagnosable without tripping first_fail extraction.
+    if ret and obj_id is not None and op in ('open', 'close', 'toggleon', 'toggleoff'):
+        md_obj = next((o for o in thor_env.last_event.metadata['objects']
+                       if o['objectId'] == obj_id), None)
+        if md_obj is not None:
+            already = ((op == 'open' and md_obj.get('isOpen'))
+                       or (op == 'close' and not md_obj.get('isOpen'))
+                       or (op == 'toggleon' and md_obj.get('isToggled'))
+                       or (op == 'toggleoff' and not md_obj.get('isToggled')))
+            if already:
+                log.append({'subtask': idx, 'op': op, 'ok': True,
+                            'note': f'target state already held; raw action '
+                                    f'reported: {ret}'})
+                ret = ''
+
     # put-specific fallback: clear one obstacle from the receptacle before
     # falling into movement-based retry. min_free reservation handles most
     # cases at spawn time; this catches the rare cluttered-recep residual.
     # Exclude instruction object types so we don't move completed-subtask state.
     if ret and op == 'put' and obj_id is not None:
+        # Exclude every instruction-referenced type, not just placed objects:
+        # parent targets count too (clearing a Plate that already holds a
+        # washed Knife silently undoes that completed subtask).
         inst_types = set()
         task = getattr(thor_env, 'task', None)
         if task:
             for st in task.traj.get('pddl_params', {}).get('subtasks', []):
-                obj = st.get('pddl_params', {}).get('object_target')
-                if obj:
-                    inst_types.add(obj)
+                sp = st.get('pddl_params', {})
+                for key in ('object_target', 'parent_target',
+                            'mrecep_target', 'toggle_target'):
+                    if sp.get(key):
+                        inst_types.add(sp[key])
         cleared = _force_clear_one_obstacle(thor_env, obj_id, idx, log,
                                             exclude_types=inst_types)
         if cleared is not None:
+            ret = _raw_interact(thor_env, 'put', obj_id)
+            _snapshot_rec(thor_env, op, obj_id, ret, idx, log)
+
+    if ret and op == 'put' and obj_id is not None:
+        # closed openable receptacle: PutObject requires it open ("First check
+        # whether the receptacle is open or not" — Drawers/Cabinets/Safes that
+        # spawn closed). Open it, then retry the raw put. Trust the THOR error
+        # message over the metadata flag: the door state can go stale between
+        # metadata snapshots and the raw action (Cabinet auto-close on put).
+        recep = next((o for o in thor_env.last_event.metadata['objects']
+                      if o['objectId'] == obj_id), None)
+        meta_closed = (recep is not None and recep.get('openable')
+                       and not recep.get('isOpen'))
+        if meta_closed or 'receptacle is open' in ret:
+            _do(thor_env, 'open', obj_id, idx, log)
             ret = _raw_interact(thor_env, 'put', obj_id)
             _snapshot_rec(thor_env, op, obj_id, ret, idx, log)
 
@@ -414,16 +471,24 @@ def _exec_subtask(thor_env, task_type, pp, idx, log):
         pick_and_place(obj, parent)
 
     elif task_type == 'pick_two_obj_and_place':
-        placed = set()
-        for _ in range(2):
-            oid = _find_obj_id(thor_env, obj, exclude=placed)
-            if oid is None:
-                break
-            _open_container_if_closed(thor_env, oid, log, idx)
-            _do(thor_env, 'pick', oid, idx, log)
-            rid = _find_recep_id(thor_env, parent)
-            _do(thor_env, 'put', rid, idx, log)
-            placed.add(oid)
+        # Resolve the destination ONCE: a scene can contain several receptacles
+        # of the same type (two dining tables / counter tops), and re-resolving
+        # after the first put can send the second object to a different instance,
+        # leaving the goal at 1/2 even though both puts "succeeded".
+        rid = _find_recep_id(thor_env, parent)
+        if rid is None:
+            log.append({'subtask': idx, 'op': 'resolve', 'target': parent,
+                        'ok': False, 'err': 'receptacle not found'})
+        else:
+            placed = set()
+            for _ in range(2):
+                oid = _find_obj_id(thor_env, obj, exclude=placed)
+                if oid is None:
+                    break
+                _open_container_if_closed(thor_env, oid, log, idx)
+                _do(thor_env, 'pick', oid, idx, log)
+                _do(thor_env, 'put', rid, idx, log)
+                placed.add(oid)
 
     elif task_type == 'look_at_obj_in_light':
         oid = _find_obj_id(thor_env, obj)
@@ -437,6 +502,12 @@ def _exec_subtask(thor_env, task_type, pp, idx, log):
         _open_container_if_closed(thor_env, oid, log, idx)
         _do(thor_env, 'pick', oid, idx, log)
         mw = _find_obj_id(thor_env, 'Microwave')
+        mw_md = next((o for o in thor_env.last_event.metadata['objects']
+                      if o['objectId'] == mw), None)
+        if mw_md is not None and mw_md.get('isToggled'):
+            # pre-ON microwave swallows the heat cycle: toggleon would hit
+            # 'already on' without ever running the heating sync
+            _do(thor_env, 'toggleoff', mw, idx, log)
         _do(thor_env, 'open', mw, idx, log)
         _do(thor_env, 'put', mw, idx, log)
         _do(thor_env, 'close', mw, idx, log)
@@ -555,7 +626,26 @@ def _exec_subtask(thor_env, task_type, pp, idx, log):
 
 # ---- main verify loop --------------------------------------------------------
 
-def generate_and_verify(thor_env, frames_dir=None):
+def _json_default(o):
+    # numpy scalars (np.bool_/np.int64/np.float64) are not JSON serializable
+    if hasattr(o, 'item'):
+        return o.item()
+    return str(o)
+
+
+def _atomic_json_dump(path, data, default=_json_default):
+    """Write JSON crash-safely: tmp file + fsync + atomic rename, so a process
+    killed mid-write can never leave a truncated file behind (a truncated
+    report.json used to crash the post-hoc verifier downstream)."""
+    tmp = str(path) + '.tmp'
+    with open(tmp, 'w') as f:
+        json.dump(data, f, indent=2, ensure_ascii=False, default=default)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
+
+
+def generate_and_verify(thor_env, frames_dir=None, report_path=None):
     """Drive every subtask, then read CompositeTask goal state.
     `thor_env` must already have its scene restored and task set.
     If frames_dir is set, save a frame + simulator-log entry per step into _REC.
@@ -563,6 +653,7 @@ def generate_and_verify(thor_env, frames_dir=None):
     _REC['frames_dir'] = frames_dir
     _REC['sim_log'] = []
     _REC['frame_idx'] = 0
+    _RECEP_RESOLVE_CACHE.clear()
     task = thor_env.task
     subtasks = task.traj['pddl_params']['subtasks']
     exec_log = []
@@ -574,11 +665,23 @@ def generate_and_verify(thor_env, frames_dir=None):
         if _held_id is not None:
             _do(thor_env, 'drop', None, i, exec_log)
         _exec_subtask(thor_env, st['task_type'], st['pddl_params'], i, exec_log)
-        # per-subtask goal snapshot
+        # per-subtask goal snapshot. Cast to plain int: some goal classes
+        # (e.g. PickTwoObjAndPlaceTask via np.max) return numpy int64, which
+        # json.dump cannot serialize — crashing report.json (and skipping the
+        # trajectory.json write) after a fully successful verification run.
         s_i, ts_i = task._subtasks[i].goal_conditions_met(thor_env.last_event)
         exec_log.append({'subtask': i, 'task_type': st['task_type'],
-                         'goal_s': s_i, 'goal_ts': ts_i,
-                         'ok': s_i == ts_i})
+                         'goal_s': int(s_i), 'goal_ts': int(ts_i),
+                         'ok': bool(s_i == ts_i)})
+        if report_path:
+            # incremental crash-safe checkpoint: if the run is killed or hangs
+            # mid-task, a valid PARTIAL report survives (feasible: null) instead
+            # of nothing — the post-hoc verifier can still see how far it got.
+            _atomic_json_dump(report_path, {
+                'partial': True, 'feasible': None,
+                'subtasks_done': i + 1, 'num_subtasks': len(subtasks),
+                'exec_log': exec_log, 'sim_log': _REC['sim_log'],
+            }, default=_json_default)
 
     satisfied = thor_env.get_goal_satisfied()
     met, total = thor_env.get_goal_conditions_met()
@@ -647,8 +750,10 @@ def run(task_dir, out_dir='running/composite_verify', resolution=300, x_display=
         os.makedirs(frames_dir, exist_ok=True)
 
     env = _start_env_for_task(traj, resolution=resolution, x_display=x_display)
+    report_path = os.path.join(task_out, 'report.json')
     try:
-        report = generate_and_verify(env, frames_dir=frames_dir)
+        report = generate_and_verify(env, frames_dir=frames_dir,
+                                     report_path=report_path)
     finally:
         try:
             env.stop()
@@ -658,10 +763,9 @@ def run(task_dir, out_dir='running/composite_verify', resolution=300, x_display=
     report['task_id'] = traj['task_id']
     report['task_dir'] = task_dir
 
-    with open(os.path.join(task_out, 'report.json'), 'w') as f:
-        json.dump(report, f, indent=2, ensure_ascii=False)
-    with open(os.path.join(task_out, 'sim_log.json'), 'w') as f:
-        json.dump(report.get('sim_log', []), f, indent=2, ensure_ascii=False)
+    _atomic_json_dump(report_path, report)
+    _atomic_json_dump(os.path.join(task_out, 'sim_log.json'),
+                      report.get('sim_log', []))
 
     if write_trajectory and report['feasible']:
         trajectory = {
@@ -671,12 +775,11 @@ def run(task_dir, out_dir='running/composite_verify', resolution=300, x_display=
             'low_actions': [],
             'images': [],
         }
-        with open(os.path.join(task_dir, 'trajectory.json'), 'w') as f:
-            json.dump(trajectory, f, indent=2, ensure_ascii=False)
+        _atomic_json_dump(os.path.join(task_dir, 'trajectory.json'), trajectory)
 
     summary = {k: v for k, v in report.items() if k not in ('exec_log', 'sim_log')}
     summary['frames_dir'] = frames_dir
-    print(json.dumps(summary, indent=2, ensure_ascii=False))
+    print(json.dumps(summary, indent=2, ensure_ascii=False, default=_json_default))
     print(f'report -> {os.path.join(task_out, "report.json")}')
     return report
 

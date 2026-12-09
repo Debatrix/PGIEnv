@@ -1,0 +1,219 @@
+schema_version: 2
+task_id: Bedroom323-112-clear-the-bed
+task_type: composite
+eval_set: examples
+instructions:
+  macro: The bedroom is cluttered and I want the small things put away before bed
+    — could you open the drawer and safe, tuck the key chain inside, and set the cell
+    phone and mug on the dresser? It would make the room feel calmer.
+  micro: open the drawer; put the key chain in the drawer; put the cell phone on the
+    dresser; put the mug on the dresser; open the safe.
+scene:
+  floor_plan: FloorPlan323
+  scene_num: 323
+  room_type: Bedroom
+  random_spawn:
+    seed: 2123
+    object_counts:
+      KeyChain: 1
+      CellPhone: 1
+      Mug: 1
+    distractors:
+      CreditCard: 1
+      Watch: 1
+      Pen: 1
+    min_free:
+      Drawer: 2
+      Dresser: 2
+      Safe: 1
+  object_poses:
+  - objectName: Book_6af2ca87
+    position:
+      x: -1.0253861
+      y: 0.6184952
+      z: -2.06146049
+    rotation:
+      x: 0.0
+      y: 2.3905659e-05
+      z: 0.0
+  - objectName: CreditCard_d3dde43e
+    position:
+      x: -2.394723
+      y: 0.680996
+      z: -3.22736859
+    rotation:
+      x: 0.0
+      y: 90.00049
+      z: 0.0
+  - objectName: Pen_007dc71b
+    position:
+      x: -2.39472175
+      y: 0.6791162
+      z: -0.3592651
+    rotation:
+      x: 359.988037
+      y: 90.00042
+      z: -0.00202481169
+  - objectName: Pencil_60b0ad3a
+    position:
+      x: 1.69493556
+      y: 0.9010136
+      z: -2.97542048
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: TeddyBear_fee2aeab
+    position:
+      x: -0.6678181
+      y: 0.612493753
+      z: -1.36408424
+    rotation:
+      x: 0.0
+      y: 81.4677048
+      z: 0.0
+  - objectName: Laptop_47496765
+    position:
+      x: -0.7423495
+      y: 0.617493868
+      z: -2.26129913
+    rotation:
+      x: 0.0
+      y: 270.0
+      z: 0.0
+  - objectName: AlarmClock_ead726ec
+    position:
+      x: 2.38422823
+      y: 0.90056
+      z: -3.25128746
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: CellPhone_bdf4a642
+    position:
+      x: 2.33620644
+      y: 0.346226
+      z: 0.150223732
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: KeyChain_235e1525
+    position:
+      x: -2.57515287
+      y: 0.6811471
+      z: -0.436631233
+    rotation:
+      x: 0.0
+      y: 90.0004654
+      z: 0.0
+  - objectName: Pillow_0b6c1a13
+    position:
+      x: -2.124
+      y: 0.658
+      z: -1.522
+    rotation:
+      x: 0.0
+      y: 28.29679
+      z: 0.0
+  - objectName: Pillow_91b27506
+    position:
+      x: -1.59145927
+      y: 0.680686533
+      z: -2.06146049
+    rotation:
+      x: 0.0
+      y: 2.3905659e-05
+      z: 0.0
+  - objectName: CD_4eeddff6
+    position:
+      x: 1.69493556
+      y: 0.8963665
+      z: -3.320254
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Mug_291e6e8a
+    position:
+      x: 2.72887468
+      y: 0.8947598
+      z: -3.04438734
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Bowl_fd13eed7
+    position:
+      x: 2.63854313
+      y: 1.23062932
+      z: 1.511738
+    rotation:
+      x: 0.0
+      y: 270.000183
+      z: 0.0
+  object_toggles:
+  - objectType: Laptop
+    isOn: false
+  - objectType: CellPhone
+    isOn: false
+  - objectType: DeskLamp
+    isOn: true
+  - objectType: DeskLamp
+    isOn: true
+  - objectType: LightSwitch
+    isOn: true
+  init_action:
+    action: TeleportFull
+    x: 0.25
+    y: 0.9009992
+    z: 0.0
+    rotation: 0.0
+    horizon: 0.0
+    standing: true
+  dirty_and_empty: false
+pddl_params:
+  object_target: ''
+  parent_target: Drawer
+  mrecep_target: ''
+  toggle_target: ''
+  object_sliced: false
+  subtasks:
+  - task_type: open_receptacle
+    pddl_params:
+      object_target: ''
+      parent_target: Drawer
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: pick_and_place_simple
+    pddl_params:
+      object_target: KeyChain
+      parent_target: Drawer
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: pick_and_place_simple
+    pddl_params:
+      object_target: CellPhone
+      parent_target: Dresser
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: pick_and_place_simple
+    pddl_params:
+      object_target: Mug
+      parent_target: Dresser
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: open_receptacle
+    pddl_params:
+      object_target: ''
+      parent_target: Safe
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+completion:
+  mode: all

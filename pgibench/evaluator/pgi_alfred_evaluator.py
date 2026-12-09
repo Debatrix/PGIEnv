@@ -212,7 +212,7 @@ class PGI_AlfredEvaluator():
 
     def evaluate(self):
         if self.env is None:
-            self.env = PGIAlfEnv(eval_set='base',
+            self.env = PGIAlfEnv(eval_set='examples',
                                 down_sample_ratio=1.0,
                                 selected_indexes=[],
                                 visual_prompt=False,

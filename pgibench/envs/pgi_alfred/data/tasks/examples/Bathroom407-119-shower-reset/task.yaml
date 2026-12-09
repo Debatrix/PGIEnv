@@ -1,0 +1,200 @@
+schema_version: 2
+task_id: Bathroom407-119-shower-reset
+task_type: composite
+eval_set: examples
+instructions:
+  macro: The shower has been used and the bathroom needs a reset — could you wash the cloth and soap bar
+        and set them on the counter top with the scrub brush? The hand towel can go on the toilet and
+        the plunger in the cabinet. It would feel clean again.
+  micro: rinse the cloth at the sink and put it on the counter top; rinse the soap bar at the sink and put
+        it on the counter top; put the scrub brush on the counter top; put the hand towel on the
+        toilet; put the plunger in the cabinet.
+scene:
+  floor_plan: FloorPlan407
+  scene_num: 407
+  room_type: Bathroom
+  random_spawn:
+    seed: 119
+    object_counts:
+      Cloth: 1
+      SoapBar: 1
+      ScrubBrush: 1
+      HandTowel: 1
+      Plunger: 1
+    distractors:
+      ToiletPaper: 2
+      SoapBottle: 1
+      Towel: 1
+      TissueBox: 3
+      DishSponge: 1
+    min_free:
+      SinkBasin: 1
+      CounterTop: 3
+      Toilet: 1
+      Cabinet: 1
+  object_poses:
+  - objectName: Towel_a3646d85
+    position:
+      x: 0.89
+      y: 1.368
+      z: -1.7551
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: HandTowel_42ae589b
+    position:
+      x: -2.02846885
+      y: 1.492063
+      z: -1.48263109
+    rotation:
+      x: 0.0
+      y: 270.0
+      z: 0.0
+  - objectName: SoapBar_6d80f90c
+    position:
+      x: -0.5260199
+      y: 0.9337625
+      z: -1.49706006
+    rotation:
+      x: 347.851227
+      y: 5.33460067e-08
+      z: -2.35103954e-07
+  - objectName: ToiletPaper_21541b83
+    position:
+      x: -1.0984273
+      y: 0.8998383
+      z: -1.39375627
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: ToiletPaper_77ac5aaa
+    position:
+      x: -1.1991
+      y: 0.919
+      z: 0.680799961
+    rotation:
+      x: 0.0
+      y: 179.999924
+      z: 270.0
+  - objectName: Cloth_86d3911c
+    position:
+      x: -1.93299937
+      y: 1.04496539
+      z: 0.272131264
+    rotation:
+      x: 0.0
+      y: 90.00046
+      z: 0.0
+  - objectName: SprayBottle_68cfa6a9
+    position:
+      x: -0.949895144
+      y: 0.9100139
+      z: -1.75890636
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: ScrubBrush_f5c2530a
+    position:
+      x: -1.6482352
+      y: -0.0005439371
+      z: 0.649161935
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Plunger_a7691d94
+    position:
+      x: -1.88542414
+      y: -0.00100692362
+      z: 0.6098786
+    rotation:
+      x: -0.00118497887
+      y: 0.000426067
+      z: 0.000782692
+  - objectName: Candle_b8f58f82
+    position:
+      x: -0.9036453
+      y: 0.9073653
+      z: -1.35012949
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: SoapBottle_7d19428e
+    position:
+      x: -0.107
+      y: 0.899951935
+      z: -1.732
+    rotation:
+      x: 0.0
+      y: 285.000153
+      z: 0.0
+  object_toggles:
+  - objectType: Candle
+    isOn: false
+  - objectType: Faucet
+    isOn: false
+  - objectType: LightSwitch
+    isOn: true
+  - objectType: Faucet
+    isOn: false
+  - objectType: Faucet
+    isOn: false
+  - objectType: Faucet
+    isOn: false
+  init_action:
+    action: TeleportFull
+    x: -0.5
+    y: 0.9004556
+    z: 0.0
+    rotation: 180.0
+    horizon: 0.0
+    standing: true
+  dirty_and_empty: false
+pddl_params:
+  object_target: Cloth
+  parent_target: CounterTop
+  mrecep_target: ''
+  toggle_target: ''
+  object_sliced: false
+  subtasks:
+  - task_type: pick_clean_then_place_in_recep
+    pddl_params:
+      object_target: Cloth
+      parent_target: CounterTop
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: pick_clean_then_place_in_recep
+    pddl_params:
+      object_target: SoapBar
+      parent_target: CounterTop
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: pick_and_place_simple
+    pddl_params:
+      object_target: ScrubBrush
+      parent_target: CounterTop
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: pick_and_place_simple
+    pddl_params:
+      object_target: HandTowel
+      parent_target: Toilet
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: pick_and_place_simple
+    pddl_params:
+      object_target: Plunger
+      parent_target: Cabinet
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+completion:
+  mode: all

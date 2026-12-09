@@ -24,6 +24,41 @@ def get_options_list(items: List[str],
     return {label: item for label, item in zip(labels, items)}
 
 
+def strip_leading_article(text: str) -> str:
+    """Drop a leading "the "/"The " from a locDesc.
+
+    Templates that hardcode the article before a slot ("inside the {RE_obj}")
+    would emit "the the fridge" when the slot receives a locDesc, which always
+    carries its own article (see the thor_env naming helpers).
+    """
+    if text[:4].lower() == "the ":
+        return text[4:]
+    return text
+
+
+def step_phrase(n: int) -> str:
+    """Format a step count for templates: "1 step" / "5 steps"."""
+    return f"{n} step" if n == 1 else f"{n} steps"
+
+
+_IRREGULAR_PLURALS = {"knife": "knives"}
+
+
+def pluralize_type(name: str) -> str:
+    """Crude English plural for THOR type names ("teacup" -> "teacups")."""
+    if name in _IRREGULAR_PLURALS:
+        return _IRREGULAR_PLURALS[name]
+    if name.endswith(("s", "sh", "ch", "x", "z")):
+        return name + "es"
+    if name.endswith("fe"):
+        return name[:-2] + "ves"
+    if name.endswith("f"):
+        return name[:-1] + "ves"
+    if name.endswith("y") and name[-2:-1] not in ("a", "e", "i", "o", "u"):
+        return name[:-1] + "ies"
+    return name + "s"
+
+
 def select_distractors(correct_items: List[str], all_items: List[str],
                        count: int, rng: random.Random) -> List[str]:
     """
@@ -131,7 +166,9 @@ def create_question_dict(
 
 def validate_question_dict(question: Dict[str, Any]) -> bool:
     """
-    Validate that a question dictionary has all required fields.
+    Validate that a question dictionary has all required fields and is
+    internally consistent (unique option texts, answer key agreeing with
+    evidence, no duplicated-word malformations).
 
     Args:
         question: Question dictionary to validate
@@ -150,6 +187,19 @@ def validate_question_dict(question: Dict[str, Any]) -> bool:
     # Validate options are non-empty
     if not question["options"]:
         return False
+
+    # Option texts must be unique: a repeated string (e.g. the same receptacle
+    # type under two labels) makes the question ambiguous or unscorable.
+    # Values may be non-strings (count options are ints), so compare str().
+    option_texts = [str(v) for v in question["options"].values()]
+    if len(option_texts) != len(set(option_texts)):
+        return False
+
+    # No duplicated-word malformations ("the the") in the question or options
+    dup_word = re.compile(r'\b(\w+)\s+\1\b', re.IGNORECASE)
+    for text in [str(question["question_text"])] + option_texts:
+        if dup_word.search(text):
+            return False
 
     # Get question_type from metadata
     question_type = question["metadata"].get("question_type")
@@ -183,10 +233,17 @@ def validate_question_dict(question: Dict[str, Any]) -> bool:
         if not evidence_required.issubset(evidence.keys()):
             return False
 
-        # # Validate options_info has entries for all option labels
-        # if not set(question["options"].keys()).issubset(
-        #         evidence["options_info"].keys()):
-        #     return False
+        # The answer key must agree with the per-option correctness flags in
+        # the evidence (if present), so a mislabeled key cannot silently ship.
+        options_info = evidence.get("options_info")
+        if options_info:
+            correct_from_evidence = sorted(
+                label for label, info in options_info.items()
+                if info.get("is_correct"))
+            answers = [a.strip() for a in
+                       str(question["correct_answer"]).split(",")]
+            if sorted(answers) != sorted(correct_from_evidence):
+                return False
 
     return True
 

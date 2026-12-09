@@ -14,7 +14,8 @@ from pgibench.envs.pgi_alfred.eqa.utils import (
     get_options_list, select_distractors, has_sequential_number,
     format_question_metadata, create_question_dict, get_object_loc_desc,
     calculate_relative_direction, get_objects_in_direction,
-    get_visible_objects_at_step, is_top_level_object)
+    get_visible_objects_at_step, is_top_level_object,
+    strip_leading_article, step_phrase)
 
 # Define angle ranges for each direction (0° = North, clockwise)
 direction_angle_ranges = {
@@ -102,7 +103,7 @@ def generate_obj_rel_agent_initial(
 
     # Select random template and format question
     template = rng.choice(generate_obj_rel_agent_initial.templates)
-    question_text = template.format(obj=obj_loc_desc)
+    question_text = template.format(obj=strip_leading_article(obj_loc_desc))
 
     # Collect evidence
     evidence = {
@@ -206,7 +207,7 @@ def generate_obj_rel_agent_current(
 
     # Select random template and format question
     template = rng.choice(generate_obj_rel_agent_current.templates)
-    question_text = template.format(obj=obj_loc_desc)
+    question_text = template.format(obj=strip_leading_article(obj_loc_desc))
 
     # Collect evidence
     evidence = {
@@ -252,10 +253,10 @@ def generate_obj_rel_agent_current(
     question_id="obj_rel_agent_n_steps_ago",
     question_type="single_choice",
     templates=[
-        "{n} steps ago, was the {obj} to the east, south, west, or north of the agent?",
-        "From the agent's position {n} steps back, where was the {obj} located?",
-        "{n} steps ago, the {obj} was positioned in which direction relative to the agent?",
-        "What was the direction of the {obj} relative to the agent {n} steps before now?"
+        "{n} ago, was the {obj} to the east, south, west, or north of the agent?",
+        "From the agent's position {n} back, where was the {obj} located?",
+        "{n} ago, the {obj} was positioned in which direction relative to the agent?",
+        "What was the direction of the {obj} relative to the agent {n} before now?"
     ],
     description="Object direction relative to agent n steps ago.")
 def generate_obj_rel_agent_n_steps_ago(
@@ -316,7 +317,7 @@ def generate_obj_rel_agent_n_steps_ago(
 
     # Select random template and format question
     template = rng.choice(generate_obj_rel_agent_n_steps_ago.templates)
-    question_text = template.format(n=n, obj=obj_loc_desc)
+    question_text = template.format(n=step_phrase(n), obj=strip_leading_article(obj_loc_desc))
 
     # Collect evidence
     evidence = {
@@ -424,7 +425,7 @@ def generate_obj_rel_agent_random_t(
 
     # Select random template and format question
     template = rng.choice(generate_obj_rel_agent_random_t.templates)
-    question_text = template.format(t=t, obj=obj_loc_desc)
+    question_text = template.format(t=t, obj=strip_leading_article(obj_loc_desc))
 
     # Collect evidence
     evidence = {
@@ -516,6 +517,19 @@ def generate_agent_rel_objs_initial(
 
     incorrect_objects = rng.sample(distractor_pool, num_incorrect)
 
+    # A type with instances on both sides would duplicate an option string
+    # and get labels marked both correct and wrong; drop those types.
+    correct_types = {obj_type for _, obj_type, _ in correct_objects}
+    distractor_types = {obj_type for _, obj_type, _ in incorrect_objects}
+    mixed_types = correct_types & distractor_types
+    if mixed_types:
+        # the correct side keeps the type (an instance of it IS in the target
+        # direction); the colliding distractor instances must go so option
+        # strings stay unique and labels cannot be marked both ways
+        incorrect_objects = [o for o in incorrect_objects if o[1] not in mixed_types]
+    if len(incorrect_objects) < 2:
+        return None
+
     # Combine and shuffle options
     all_obj_options = [
         (obj_id, obj_type) for obj_id, obj_type, _ in correct_objects
@@ -527,7 +541,6 @@ def generate_agent_rel_objs_initial(
 
     # Find all correct answer labels
     correct_labels = []
-    correct_types = {obj_type for _, obj_type, _ in correct_objects}
     for label, obj_type in options.items():
         if obj_type in correct_types:
             correct_labels.append(label)
@@ -633,6 +646,19 @@ def generate_agent_rel_objs_current(
 
     incorrect_objects = rng.sample(distractor_pool, num_incorrect)
 
+    # A type with instances on both sides would duplicate an option string
+    # and get labels marked both correct and wrong; drop those types.
+    correct_types = {obj_type for _, obj_type, _ in correct_objects}
+    distractor_types = {obj_type for _, obj_type, _ in incorrect_objects}
+    mixed_types = correct_types & distractor_types
+    if mixed_types:
+        # the correct side keeps the type (an instance of it IS in the target
+        # direction); the colliding distractor instances must go so option
+        # strings stay unique and labels cannot be marked both ways
+        incorrect_objects = [o for o in incorrect_objects if o[1] not in mixed_types]
+    if len(incorrect_objects) < 2:
+        return None
+
     # Combine and shuffle options
     all_obj_options = [
         (obj_id, obj_type) for obj_id, obj_type, _ in correct_objects
@@ -644,7 +670,6 @@ def generate_agent_rel_objs_current(
 
     # Find all correct answer labels
     correct_labels = []
-    correct_types = {obj_type for _, obj_type, _ in correct_objects}
     for label, obj_type in options.items():
         if obj_type in correct_types:
             correct_labels.append(label)
@@ -704,9 +729,9 @@ def generate_agent_rel_objs_current(
     question_id="agent_rel_objs_n_steps_ago",
     question_type="multi_choice",
     templates=[
-        "{n} steps ago, which objects were located to the {D} of the agent?",
-        "{n} steps back, which objects were positioned to the {D} of the agent?",
-        "Which objects were to the {D} of the agent {n} steps ago?",
+        "{n} ago, which objects were located to the {D} of the agent?",
+        "{n} back, which objects were positioned to the {D} of the agent?",
+        "Which objects were to the {D} of the agent {n} ago?",
     ],
     description="Objects located on the D side of agent n steps ago.")
 def generate_agent_rel_objs_n_steps_ago(
@@ -748,6 +773,20 @@ def generate_agent_rel_objs_n_steps_ago(
         return None
 
     incorrect_objects = rng.sample(distractor_pool, num_incorrect)
+
+    # A type with instances on both sides would duplicate an option string
+    # and get labels marked both correct and wrong; drop those types.
+    correct_types = {obj_type for _, obj_type, _ in correct_objects}
+    distractor_types = {obj_type for _, obj_type, _ in incorrect_objects}
+    mixed_types = correct_types & distractor_types
+    if mixed_types:
+        # the correct side keeps the type (an instance of it IS in the target
+        # direction); the colliding distractor instances must go so option
+        # strings stay unique and labels cannot be marked both ways
+        incorrect_objects = [o for o in incorrect_objects if o[1] not in mixed_types]
+    if len(incorrect_objects) < 2:
+        return None
+
     all_obj_options = [
         (obj_id, obj_type) for obj_id, obj_type, _ in correct_objects
     ] + [(obj_id, obj_type) for obj_id, obj_type, _ in incorrect_objects]
@@ -762,7 +801,7 @@ def generate_agent_rel_objs_n_steps_ago(
 
     correct_answer = ",".join(correct_labels)
     template = rng.choice(generate_agent_rel_objs_n_steps_ago.templates)
-    question_text = template.format(n=n, D=direction.lower())
+    question_text = template.format(n=step_phrase(n), D=direction.lower())
 
     evidence = {
         "question_timestep": target_timestep,
@@ -851,6 +890,20 @@ def generate_agent_rel_objs_random_t(
         return None
 
     incorrect_objects = rng.sample(distractor_pool, num_incorrect)
+
+    # A type with instances on both sides would duplicate an option string
+    # and get labels marked both correct and wrong; drop those types.
+    correct_types = {obj_type for _, obj_type, _ in correct_objects}
+    distractor_types = {obj_type for _, obj_type, _ in incorrect_objects}
+    mixed_types = correct_types & distractor_types
+    if mixed_types:
+        # the correct side keeps the type (an instance of it IS in the target
+        # direction); the colliding distractor instances must go so option
+        # strings stay unique and labels cannot be marked both ways
+        incorrect_objects = [o for o in incorrect_objects if o[1] not in mixed_types]
+    if len(incorrect_objects) < 2:
+        return None
+
     all_obj_options = [
         (obj_id, obj_type) for obj_id, obj_type, _ in correct_objects
     ] + [(obj_id, obj_type) for obj_id, obj_type, _ in incorrect_objects]
@@ -914,7 +967,7 @@ def generate_agent_rel_objs_random_t(
     question_id="agent_vis_initial",
     question_type="multi_choice",
     templates=[
-        "Initially, which object are visible to the agent?",
+        "Initially, which objects are visible to the agent?",
         "At the start, which of these objects are within the agent's field of view?",
         "Which objects are visible to the agent at the start?",
         "Identify the objects that are visible to the agent initially."
@@ -1023,10 +1076,10 @@ def generate_agent_vis_initial(tracker: ThorTracker, constants: ModuleType,
     question_id="agent_vis_n_steps_ago",
     question_type="multi_choice",
     templates=[
-        "{n} steps ago, which object types were visible to the agent?",
-        "{n} steps back, which of these objects were within the agent's field of view?",
-        "Which objects were visible to the agent {n} steps ago?",
-        "Identify the objects that were visible to the agent {n} steps back."
+        "{n} ago, which object types were visible to the agent?",
+        "{n} back, which of these objects were within the agent's field of view?",
+        "Which objects were visible to the agent {n} ago?",
+        "Identify the objects that were visible to the agent {n} back."
     ],
     description="Objects visible to agent n steps ago.")
 def generate_agent_vis_n_steps_ago(
@@ -1101,7 +1154,7 @@ def generate_agent_vis_n_steps_ago(
 
     # Select random template and format question
     template = rng.choice(generate_agent_vis_n_steps_ago.templates)
-    question_text = template.format(n=n)
+    question_text = template.format(n=step_phrase(n))
 
     # Collect evidence
     evidence = {

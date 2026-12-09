@@ -13,7 +13,7 @@ from pgibench.envs.pgi_alfred.eqa.thor_tracker import ThorTracker
 from pgibench.envs.pgi_alfred.eqa.utils import (
     get_options_list, has_sequential_number, format_question_metadata,
     create_question_dict, get_object_loc_desc, calculate_relative_direction,
-    is_top_level_object)
+    is_top_level_object, step_phrase)
 
 # Define angle ranges for each direction (0 = North, clockwise)
 direction_angle_ranges = {
@@ -279,10 +279,10 @@ def generate_obj_rel_pos_current(
     question_id="obj_rel_pos_n_steps_ago",
     question_type="single_choice",
     templates=[
-        "{n} steps ago, what was the position of {obj_B} relative to {obj_A}?",
-        "From the perspective of {obj_A}, where was {obj_B} {n} steps back?",
-        "In which direction of {obj_A} was {obj_B} located {n} steps ago?",
-        "What was the relative direction of {obj_B} to {obj_A} {n} steps before now?"
+        "{n} ago, what was the position of {obj_B} relative to {obj_A}?",
+        "From the perspective of {obj_A}, where was {obj_B} {n} back?",
+        "In which direction of {obj_A} was {obj_B} located {n} ago?",
+        "What was the relative direction of {obj_B} to {obj_A} {n} before now?"
     ],
     description="Relative position between two objects n steps ago.")
 def generate_obj_rel_pos_n_steps_ago(
@@ -345,7 +345,7 @@ def generate_obj_rel_pos_n_steps_ago(
 
     # Select random template and format question
     template = rng.choice(generate_obj_rel_pos_n_steps_ago.templates)
-    question_text = template.format(n=n,
+    question_text = template.format(n=step_phrase(n),
                                     obj_B=obj_b_loc_desc,
                                     obj_A=obj_a_loc_desc)
 

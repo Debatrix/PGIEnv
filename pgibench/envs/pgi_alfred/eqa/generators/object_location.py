@@ -15,7 +15,8 @@ from types import ModuleType
 from pgibench.envs.pgi_alfred.eqa.thor_tracker import ThorTracker
 from pgibench.envs.pgi_alfred.eqa.utils import (
     get_options_list, select_distractors, has_sequential_number,
-    format_question_metadata, create_question_dict, get_object_loc_desc)
+    format_question_metadata, create_question_dict, get_object_loc_desc,
+    step_phrase)
 
 
 # Decorator to mark functions as EQA generators
@@ -222,7 +223,7 @@ def generate_obj_loc_initial(tracker: ThorTracker, constants: ModuleType,
                question_type="single_choice",
                templates=[
                    "Where is the {obj} right now?",
-                   "Currently, where is the {obj} in?",
+                   "Currently, where is the {obj}?",
                    "At this moment, where would you find the {obj}?",
                    "What is the location of the {obj} at the current time?"
                ],
@@ -351,9 +352,9 @@ def generate_obj_loc_current(tracker: ThorTracker, constants: ModuleType,
     question_id="obj_loc_n_steps_ago",
     question_type="single_choice",
     templates=[
-        "Where was the {obj} {n} steps ago?",
-        "At {n} steps ago, where was the {obj} located?",
-        "What was the position of the {obj} {n} steps back?",
+        "Where was the {obj} {n} ago?",
+        "At {n} ago, where was the {obj} located?",
+        "What was the position of the {obj} {n} back?",
     ],
     description="Object location N steps before the current moment.")
 def generate_obj_loc_n_steps_ago(
@@ -427,7 +428,7 @@ def generate_obj_loc_n_steps_ago(
 
     # Select random template and format question
     template = rng.choice(generate_obj_loc_n_steps_ago.templates)
-    question_text = template.format(obj=obj_type.lower(), n=n)
+    question_text = template.format(obj=obj_type.lower(), n=step_phrase(n))
 
     # Collect evidence - only relevant information
     query_obj_state = tracker.get_object_state_at_step(obj_id, target_timestep)

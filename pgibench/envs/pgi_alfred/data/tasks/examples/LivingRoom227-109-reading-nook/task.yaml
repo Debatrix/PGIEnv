@@ -1,0 +1,318 @@
+schema_version: 2
+task_id: LivingRoom227-109-reading-nook
+task_type: composite
+eval_set: examples
+instructions:
+  macro: The reading nook is a mess and I'd like it usable again tonight — could you
+    turn on the floor lamp and bring the laptop over? Tucking the key chain into the
+    drawer and putting the newspaper on the coffee table would clear the clutter.
+    It's my favorite spot to unwind.
+  micro: turn on the floor lamp; open the drawer; put the key chain in the drawer;
+    put the newspaper on the coffee table; bring the laptop to the floor lamp to read
+    it.
+scene:
+  floor_plan: FloorPlan227
+  scene_num: 227
+  room_type: LivingRoom
+  random_spawn:
+    seed: 109
+    object_counts:
+      KeyChain: 1
+      Newspaper: 1
+      Laptop: 1
+    distractors:
+      CellPhone: 1
+      RemoteControl: 5
+      Book: 1
+      CreditCard: 1
+    min_free:
+      Drawer: 2
+      CoffeeTable: 1
+  object_poses:
+  - objectName: RemoteControl_9824b9d2(Clone)_random_copy_3
+    position:
+      x: -5.93990755
+      y: 0.642940462
+      z: 1.510777
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: RemoteControl_9824b9d2(Clone)_random_copy_2
+    position:
+      x: -3.73239183
+      y: 0.278234124
+      z: 3.381836
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: RemoteControl_9824b9d2(Clone)_random_copy_1
+    position:
+      x: -2.92560816
+      y: 0.278234124
+      z: 3.381836
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: RemoteControl_9824b9d2(Clone)_random_copy_0
+    position:
+      x: -3.93408775
+      y: 0.278234124
+      z: 3.59128046
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Box_1d5da5eb
+    position:
+      x: -2.362
+      y: 0.657
+      z: 0.306
+    rotation:
+      x: 0.0
+      y: 300.000061
+      z: 0.0
+  - objectName: Statue_ad3c08e2
+    position:
+      x: -5.571185
+      y: 0.647594154
+      z: 2.915074
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: KeyChain_782acb33
+    position:
+      x: -5.44827747
+      y: 0.6432933
+      z: 1.86185122
+    rotation:
+      x: 0.0
+      y: 180.0
+      z: 0.0
+  - objectName: Vase_2a8098f1
+    position:
+      x: -6.06281471
+      y: 0.6424052
+      z: 2.915074
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Vase_b9b39613
+    position:
+      x: -6.06281471
+      y: 0.6468658
+      z: 3.61722279
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Vase_4a91c96f
+    position:
+      x: -5.93990755
+      y: 0.6468658
+      z: 3.26614857
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Newspaper_19b4d78c
+    position:
+      x: -6.06281471
+      y: 0.6410568
+      z: 1.86185122
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: CreditCard_c6613840
+    position:
+      x: -3.93408775
+      y: 0.278110564
+      z: 3.31202149
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: RemoteControl_9824b9d2
+    position:
+      x: -3.73239183
+      y: 0.278234124
+      z: 3.59128046
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Laptop_262c32db
+    position:
+      x: -5.571185
+      y: 0.6397063
+      z: 1.510777
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Pillow_eda1b909
+    position:
+      x: -1.51520538
+      y: 0.438748926
+      z: 3.31957245
+    rotation:
+      x: 6.83018925e-06
+      y: 300.000061
+      z: 90.00001
+  - objectName: Vase_95e8614f
+    position:
+      x: -2.55616617
+      y: 0.3007989
+      z: 1.85916531
+    rotation:
+      x: 0.0
+      y: 0.5100519
+      z: 0.0
+  - objectName: Statue_a678bdc5
+    position:
+      x: -4.424547
+      y: 0.9662806
+      z: 5.09988
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Vase_fe654f0e
+    position:
+      x: -2.80582142
+      y: 0.304175973
+      z: 2.11330652
+    rotation:
+      x: 0.0
+      y: 270.510132
+      z: 0.0
+  - objectName: Plate_14e5c8ca
+    position:
+      x: -1.49352431
+      y: 0.49222213
+      z: 0.264828861
+    rotation:
+      x: 0.0
+      y: 89.99999
+      z: 0.0
+  - objectName: Vase_f95445a2
+    position:
+      x: -6.18572235
+      y: 0.6424052
+      z: 2.564
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Statue_1ffd6824
+    position:
+      x: -5.44827747
+      y: 0.649002731
+      z: 2.564
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Statue_89bdecef
+    position:
+      x: -2.67099977
+      y: 0.4868471
+      z: 0.264828742
+    rotation:
+      x: 0.0
+      y: 180.0
+      z: 0.0
+  - objectName: Statue_d3c3c310
+    position:
+      x: -1.28945267
+      y: 0.9662805
+      z: 0.255119473
+    rotation:
+      x: 0.0
+      y: 179.999939
+      z: 0.0
+  - objectName: Statue_27221ca1
+    position:
+      x: -5.44827747
+      y: 0.7432305
+      z: 3.61722279
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  - objectName: Statue_119cdf81
+    position:
+      x: -5.571185
+      y: 0.6483857
+      z: 3.26614857
+    rotation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+  object_toggles:
+  - objectType: Laptop
+    isOn: false
+  - objectType: FloorLamp
+    isOn: false
+  - objectType: Television
+    isOn: false
+  - objectType: LightSwitch
+    isOn: true
+  init_action:
+    action: TeleportFull
+    x: -1.5
+    y: 0.9270526
+    z: 4.5
+    rotation: 180.0
+    horizon: 0.0
+    standing: true
+  dirty_and_empty: false
+pddl_params:
+  object_target: ''
+  parent_target: ''
+  mrecep_target: ''
+  toggle_target: FloorLamp
+  object_sliced: false
+  subtasks:
+  - task_type: toggle_object_on
+    pddl_params:
+      object_target: ''
+      parent_target: ''
+      mrecep_target: ''
+      toggle_target: FloorLamp
+      object_sliced: false
+  - task_type: open_receptacle
+    pddl_params:
+      object_target: ''
+      parent_target: Drawer
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: pick_and_place_simple
+    pddl_params:
+      object_target: KeyChain
+      parent_target: Drawer
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: pick_and_place_simple
+    pddl_params:
+      object_target: Newspaper
+      parent_target: CoffeeTable
+      mrecep_target: ''
+      toggle_target: ''
+      object_sliced: false
+  - task_type: look_at_obj_in_light
+    pddl_params:
+      object_target: Laptop
+      parent_target: ''
+      mrecep_target: ''
+      toggle_target: FloorLamp
+      object_sliced: false
+completion:
+  mode: all

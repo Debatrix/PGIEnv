@@ -1,0 +1,208 @@
+{
+  "exec_log": [
+    {
+      "subtask": 0,
+      "op": "nav",
+      "target": "FloorLamp|-00.33|+00.00|+02.73",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 0,
+      "op": "toggleoff",
+      "target": "FloorLamp|-00.33|+00.00|+02.73",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 0,
+      "task_type": "toggle_object_off",
+      "goal_s": 1,
+      "goal_ts": 1,
+      "ok": true
+    },
+    {
+      "subtask": 1,
+      "op": "nav",
+      "target": "RemoteControl|-01.77|+00.45|-00.36",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 1,
+      "op": "pick",
+      "target": "RemoteControl|-01.77|+00.45|-00.36",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 1,
+      "op": "nav",
+      "target": "DiningTable|+01.88|00.00|-00.29",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 1,
+      "op": "put",
+      "target": "DiningTable|+01.88|00.00|-00.29",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 1,
+      "op": "nav",
+      "target": "RemoteControl|-02.18|+00.45|+00.40",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 1,
+      "op": "pick",
+      "target": "RemoteControl|-02.18|+00.45|+00.40",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 1,
+      "op": "nav",
+      "target": "DiningTable|+01.88|00.00|-00.29",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 1,
+      "op": "put",
+      "target": "DiningTable|+01.88|00.00|-00.29",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 1,
+      "task_type": "pick_two_obj_and_place",
+      "goal_s": 2,
+      "goal_ts": 2,
+      "ok": true
+    },
+    {
+      "subtask": 2,
+      "op": "nav",
+      "target": "Candle|-02.18|+00.45|-00.24",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 2,
+      "op": "pick",
+      "target": "Candle|-02.18|+00.45|-00.24",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 2,
+      "op": "nav",
+      "target": "TVStand|-01.86|-00.01|+02.79",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 2,
+      "op": "put",
+      "target": "TVStand|-01.86|-00.01|+02.79",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 2,
+      "task_type": "pick_and_place_simple",
+      "goal_s": 1,
+      "goal_ts": 1,
+      "ok": true
+    },
+    {
+      "subtask": 3,
+      "op": "nav",
+      "target": "Plate|-01.94|+00.45|-00.36",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 3,
+      "op": "pick",
+      "target": "Plate|-01.94|+00.45|-00.36",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 3,
+      "op": "nav",
+      "target": "DiningTable|+01.88|00.00|-00.29",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 3,
+      "op": "put",
+      "target": "DiningTable|+01.88|00.00|-00.29",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 3,
+      "task_type": "pick_and_place_simple",
+      "goal_s": 1,
+      "goal_ts": 1,
+      "ok": true
+    },
+    {
+      "subtask": 4,
+      "op": "nav",
+      "target": "CreditCard|-03.08|+00.58|+00.21",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 4,
+      "op": "pick",
+      "target": "CreditCard|-03.08|+00.58|+00.21",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 4,
+      "op": "nav",
+      "target": "CoffeeTable|-02.02|-00.01|+00.02",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 4,
+      "op": "put",
+      "target": "CoffeeTable|-02.02|-00.01|+00.02",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 4,
+      "task_type": "pick_and_place_simple",
+      "goal_s": 1,
+      "goal_ts": 1,
+      "ok": true
+    }
+  ],
+  "high_pddl": [
+    {
+      "high_idx": 0,
+      "discrete_action": {
+        "action": "End",
+        "args": []
+      },
+      "planner_action": {
+        "action": "End",
+        "value": 1
+      }
+    }
+  ],
+  "low_actions": [],
+  "images": []
+}

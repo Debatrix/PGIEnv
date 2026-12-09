@@ -2,7 +2,7 @@ model_name: Qwen3.5-35B-A3B
 model_type: remote
 down_sample_ratio: 1
 language_only: False
-eval_sets: ['short_simple', 'short_hard', 'long_simple', 'long_hard']
+eval_sets: ['examples']
 chat_history: True
 image_history_keep: 5  # act: image sliding-window, keep last K frames (negative = all images)
 eqa_image_history_keep: 5  # EQA: independent sliding-window for ask_eqa_question (negative = all images)

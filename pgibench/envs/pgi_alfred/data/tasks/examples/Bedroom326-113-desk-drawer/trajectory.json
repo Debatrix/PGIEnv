@@ -1,0 +1,208 @@
+{
+  "exec_log": [
+    {
+      "subtask": 0,
+      "op": "nav",
+      "target": "Drawer|-01.52|+00.15|+00.36",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 0,
+      "op": "open",
+      "target": "Drawer|-01.52|+00.15|+00.36",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 0,
+      "task_type": "open_receptacle",
+      "goal_s": 1,
+      "goal_ts": 1,
+      "ok": true
+    },
+    {
+      "subtask": 1,
+      "op": "nav",
+      "target": "Pen|-01.59|+00.62|+00.46",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 1,
+      "op": "pick",
+      "target": "Pen|-01.59|+00.62|+00.46",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 1,
+      "op": "nav",
+      "target": "Drawer|-01.52|+00.15|+00.36",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 1,
+      "op": "put",
+      "target": "Drawer|-01.52|+00.15|+00.36",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 1,
+      "op": "nav",
+      "target": "Pen|+03.09|+00.80|-01.12",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 1,
+      "op": "pick",
+      "target": "Pen|+03.09|+00.80|-01.12",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 1,
+      "op": "nav",
+      "target": "Drawer|-01.52|+00.15|+00.36",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 1,
+      "op": "put",
+      "target": "Drawer|-01.52|+00.15|+00.36",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 1,
+      "task_type": "pick_two_obj_and_place",
+      "goal_s": 2,
+      "goal_ts": 2,
+      "ok": true
+    },
+    {
+      "subtask": 2,
+      "op": "nav",
+      "target": "Pencil|-02.92|+01.42|-02.74",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 2,
+      "op": "pick",
+      "target": "Pencil|-02.92|+01.42|-02.74",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 2,
+      "op": "nav",
+      "target": "Drawer|-01.52|+00.15|+00.36",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 2,
+      "op": "put",
+      "target": "Drawer|-01.52|+00.15|+00.36",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 2,
+      "task_type": "pick_and_place_simple",
+      "goal_s": 1,
+      "goal_ts": 1,
+      "ok": true
+    },
+    {
+      "subtask": 3,
+      "op": "nav",
+      "target": "CreditCard|+00.83|+01.14|-02.59",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 3,
+      "op": "pick",
+      "target": "CreditCard|+00.83|+01.14|-02.59",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 3,
+      "op": "nav",
+      "target": "SideTable|-01.52|+00.42|+00.36",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 3,
+      "op": "put",
+      "target": "SideTable|-01.52|+00.42|+00.36",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 3,
+      "task_type": "pick_and_place_simple",
+      "goal_s": 1,
+      "goal_ts": 1,
+      "ok": true
+    },
+    {
+      "subtask": 4,
+      "op": "nav",
+      "target": "Book|-02.31|+00.60|-01.16",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 4,
+      "op": "pick",
+      "target": "Book|-02.31|+00.60|-01.16",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 4,
+      "op": "nav",
+      "target": "DiningTable|+03.16|-00.01|-01.42",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 4,
+      "op": "put",
+      "target": "DiningTable|+03.16|-00.01|-01.42",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 4,
+      "task_type": "pick_and_place_simple",
+      "goal_s": 1,
+      "goal_ts": 1,
+      "ok": true
+    }
+  ],
+  "high_pddl": [
+    {
+      "high_idx": 0,
+      "discrete_action": {
+        "action": "End",
+        "args": []
+      },
+      "planner_action": {
+        "action": "End",
+        "value": 1
+      }
+    }
+  ],
+  "low_actions": [],
+  "images": []
+}

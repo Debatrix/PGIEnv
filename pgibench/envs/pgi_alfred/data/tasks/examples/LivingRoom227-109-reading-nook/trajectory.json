@@ -1,0 +1,172 @@
+{
+  "exec_log": [
+    {
+      "subtask": 0,
+      "op": "nav",
+      "target": "FloorLamp|-00.37|+00.03|+04.99",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 0,
+      "op": "toggleon",
+      "target": "FloorLamp|-00.37|+00.03|+04.99",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 0,
+      "task_type": "toggle_object_on",
+      "goal_s": 1,
+      "goal_ts": 1,
+      "ok": true
+    },
+    {
+      "subtask": 1,
+      "op": "nav",
+      "target": "Drawer|-06.33|+00.82|+05.00",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 1,
+      "op": "open",
+      "target": "Drawer|-06.33|+00.82|+05.00",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 1,
+      "task_type": "open_receptacle",
+      "goal_s": 1,
+      "goal_ts": 1,
+      "ok": true
+    },
+    {
+      "subtask": 2,
+      "op": "nav",
+      "target": "KeyChain|-05.45|+00.64|+01.86",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 2,
+      "op": "pick",
+      "target": "KeyChain|-05.45|+00.64|+01.86",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 2,
+      "op": "nav",
+      "target": "Drawer|-06.33|+00.82|+05.00",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 2,
+      "op": "put",
+      "target": "Drawer|-06.33|+00.82|+05.00",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 2,
+      "task_type": "pick_and_place_simple",
+      "goal_s": 1,
+      "goal_ts": 1,
+      "ok": true
+    },
+    {
+      "subtask": 3,
+      "op": "nav",
+      "target": "Newspaper|-06.06|+00.64|+01.86",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 3,
+      "op": "pick",
+      "target": "Newspaper|-06.06|+00.64|+01.86",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 3,
+      "op": "nav",
+      "target": "CoffeeTable|-02.67|+00.02|+02.00",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 3,
+      "op": "put",
+      "target": "CoffeeTable|-02.67|+00.02|+02.00",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 3,
+      "task_type": "pick_and_place_simple",
+      "goal_s": 1,
+      "goal_ts": 1,
+      "ok": true
+    },
+    {
+      "subtask": 4,
+      "op": "nav",
+      "target": "Laptop|-05.57|+00.64|+01.51",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 4,
+      "op": "pick",
+      "target": "Laptop|-05.57|+00.64|+01.51",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 4,
+      "op": "nav",
+      "target": "FloorLamp|-00.37|+00.03|+04.99",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 4,
+      "op": "toggleon",
+      "target": "FloorLamp|-00.37|+00.03|+04.99",
+      "ok": false,
+      "err": "Turn on action failed"
+    },
+    {
+      "subtask": 4,
+      "op": "toggleon",
+      "ok": true,
+      "note": "target state already held; raw action reported: Turn on action failed"
+    },
+    {
+      "subtask": 4,
+      "task_type": "look_at_obj_in_light",
+      "goal_s": 2,
+      "goal_ts": 2,
+      "ok": true
+    }
+  ],
+  "high_pddl": [
+    {
+      "high_idx": 0,
+      "discrete_action": {
+        "action": "End",
+        "args": []
+      },
+      "planner_action": {
+        "action": "End",
+        "value": 1
+      }
+    }
+  ],
+  "low_actions": [],
+  "images": []
+}

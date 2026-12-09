@@ -16,7 +16,7 @@
 # running/pgi_alfred/{exp_name}/{eval_set}/{evaluator_id}/results/.
 
 down_sample_ratio: 1
-eval_sets: ['short_hard', 'long_hard', 'short_simple', 'long_simple']
+eval_sets: ['examples']
 max_steps: 100            # enforced server-side; episode ends (EQA phase) when reached
 detection_box: False
 resolution: 500

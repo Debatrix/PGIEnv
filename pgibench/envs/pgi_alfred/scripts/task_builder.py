@@ -123,14 +123,26 @@ def build_preview(intent_path, x_display='1', resolution=300):
     subtask_types = {st['task_type'] for st in intent['subtasks']}
     if 'pick_clean_then_place_in_recep' in subtask_types:
         min_free['SinkBasin'] = 1
+    # Appliances used by heat/cool are put targets too (heat stores the object
+    # inside the microwave, cool inside the fridge) and distractors can fill
+    # them, leaving "No valid Receptacle found" mid-task.
+    if 'pick_heat_then_place_in_recep' in subtask_types:
+        min_free['Microwave'] = 1
+    if 'pick_cool_then_place_in_recep' in subtask_types:
+        min_free['Fridge'] = 1
     for st in intent['subtasks']:
         parent = st.get('parent')
-        # Reserve ONE free slot per put occurrence (cumulative), not per type, so
-        # a receptacle type targeted by several subtasks keeps enough room for
-        # every landing object (otherwise later puts fail with
-        # "No valid Receptacle found").
+        # Reserve one free slot per landing object (cumulative), not per type.
+        # pick_two_obj_and_place lands TWO objects on the same parent, so it
+        # needs two slots; otherwise the second put fails on small surfaces.
+        n = 2 if st['task_type'] == 'pick_two_obj_and_place' else 1
         if parent:
-            min_free[parent] = min_free.get(parent, 0) + 1
+            min_free[parent] = min_free.get(parent, 0) + n
+        # Keep movable receptacles (bowl/plate/...) empty so the object can be
+        # placed inside them without a distractor blocking the slot.
+        mrecep = st.get('movable_recep')
+        if mrecep:
+            min_free[mrecep] = max(min_free.get(mrecep, 0), 1)
     min_free = min_free or None
 
     from pgibench.envs.pgi_alfred.thor_connector import ThorConnector

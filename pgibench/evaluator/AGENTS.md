@@ -28,7 +28,7 @@ config/                                   # System prompts, action-mode profiles
 Eval sets are discovered at runtime: `PGIAlfEnv.available_eval_sets()` scans
 `pgibench/envs/pgi_alfred/data/tasks/<eval_set>/<task_dir>/task.yaml` — there
 is no hard-coded `ValidEvalSets` list. The default `eval_sets` in
-`pgibench/configs/pgi-alf.yaml` is `['short_simple', 'short_hard', 'long_simple', 'long_hard']`.
+`pgibench/configs/pgi-alf.yaml` is `['examples']`.
 
 ## Evaluation Loop
 

@@ -128,7 +128,7 @@ class PGIAlfEnv(gym.Env):
     """
 
     def __init__(self,
-                 eval_set='base',
+                 eval_set='examples',
                  exp_name='',
                  down_sample_ratio=1.0,
                  selected_indexes=[],

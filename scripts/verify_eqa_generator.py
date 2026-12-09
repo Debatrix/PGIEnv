@@ -2,9 +2,10 @@
 """Verify EQA question generators against a live AI2-THOR episode.
 
 Runs a short real episode so ``ThorTracker`` accumulates per-timestep state,
-then invokes the selected question generators and prints/saves the generated
-questions. Use this to test a new generator (see
-``.claude/skills/eqa-generator/``) or to inspect the questions a scene yields.
+then invokes the selected question generators, checks every generated question
+against well-formedness assertions, and prints/saves the results. Use this to
+test a new generator (see ``.claude/skills/eqa-generator/``) or to inspect the
+questions a scene yields.
 
 Usage:
     # verify generators on the shipped smoke_test task
@@ -13,11 +14,15 @@ Usage:
         --generators obj_loc_current,obj_loc_initial \
         --num-questions 3 --x-display 2
 
+    # exercise every registered generator (default when --generators omitted)
+    python scripts/verify_eqa_generator.py --eval-set examples --x-display 1
+
     # list all registered generator ids
     python scripts/verify_eqa_generator.py --list
 """
 
 import os
+import re
 import sys
 import json
 import argparse
@@ -32,6 +37,38 @@ from pgibench.envs.pgi_alfred.PGIAlfEnv import PGIAlfEnv
 FILLER_ACTIONS = ['rotate right', 'look up', 'move ahead', 'rotate left',
                   'look down']
 
+# Malformation patterns that must never reach a generated question.
+DUP_WORD = re.compile(r'\b(\w+)\s+\1\b', re.IGNORECASE)
+ONE_STEPS = re.compile(r'\b1 steps\b', re.IGNORECASE)
+
+
+def check_question(question):
+    """Return a list of well-formedness violations for one question."""
+    issues = []
+    texts = [str(question['question_text'])] + [
+        str(v) for v in question['options'].values()]
+    for text in texts:
+        m = DUP_WORD.search(text)
+        if m:
+            issues.append(f'duplicated word {m.group(0)!r} in {text!r}')
+        if ONE_STEPS.search(text):
+            issues.append(f'"1 steps" pluralization bug in {text!r}')
+    option_texts = [str(v) for v in question['options'].values()]
+    if len(option_texts) != len(set(option_texts)):
+        issues.append(f'duplicate option texts: {option_texts}')
+    evidence = question.get('evidence') or {}
+    options_info = evidence.get('options_info')
+    if options_info:
+        from_evidence = sorted(
+            label for label, info in options_info.items()
+            if info.get('is_correct'))
+        answers = sorted(a.strip() for a in
+                         str(question['correct_answer']).split(','))
+        if answers != from_evidence:
+            issues.append(f'answer key {answers} contradicts evidence '
+                          f'{from_evidence}')
+    return issues
+
 
 def main():
     parser = argparse.ArgumentParser(
@@ -41,9 +78,13 @@ def main():
     parser.add_argument('--selected-index', type=int, default=0,
                         help='Task index within the eval set (0-based).')
     parser.add_argument('--generators', type=str, default='',
-                        help='Comma-separated generator ids to exercise.')
+                        help='Comma-separated generator ids to exercise '
+                             '(default: every registered generator).')
     parser.add_argument('--num-questions', type=int, default=3,
                         help='Questions to sample per generator.')
+    parser.add_argument('--batch', type=int, default=0,
+                        help='Also draw one random batch of N questions and '
+                             'assert the batch has no duplicate texts.')
     parser.add_argument('--steps', type=int, default=5,
                         help='Filler actions to execute before generating.')
     parser.add_argument('--x-display', type=str, default='1',
@@ -76,7 +117,7 @@ def main():
 
     selected = [g.strip() for g in args.generators.split(',') if g.strip()]
     if not selected:
-        parser.error('--generators is required unless --list is given')
+        selected = sorted(env.eqa_generator.get_registered_generators())
     registered = env.eqa_generator.get_registered_generators()
     unknown = [g for g in selected if g not in registered]
     if unknown:
@@ -113,9 +154,38 @@ def main():
                 print(f'[{gen_id}] generator returned None '
                       f'(insufficient tracker data for this scene?)')
 
+    violations = []
+    for question in generated:
+        violations.extend(f"[{question['metadata']['question_id']}] {issue}"
+                          for issue in check_question(question))
+
+    if args.batch:
+        batch = env.eqa_generator.generate_batch_questions(
+            num_questions=args.batch, seed=0)
+        batch_issues = []
+        seen = set()
+        for question in batch:
+            if question['question_text'] in seen:
+                batch_issues.append(
+                    f"duplicate batch text: {question['question_text']!r}")
+            seen.add(question['question_text'])
+            batch_issues.extend(check_question(question))
+        print(f'\nbatch draw: {len(batch)} questions, '
+              f'{len(batch_issues)} issue(s)')
+        violations.extend(f'[batch] {issue}' for issue in batch_issues)
+
     print(f'\nGenerated {len(generated)} question(s), {failed} failed '
           f'across {len(selected)} generator(s), '
           f'{env._current_step} tracker timesteps.')
+
+    if violations:
+        print(f'\nASSERTIONS FAILED ({len(violations)}):')
+        for issue in violations:
+            print(f'  - {issue}')
+        env.close()
+        sys.exit(1)
+    print('All well-formedness assertions passed.')
+
     for i, q in enumerate(generated):
         print(f'\n--- question {i + 1} ---')
         print(json.dumps(q, indent=2, ensure_ascii=False))

@@ -1,0 +1,180 @@
+{
+  "exec_log": [
+    {
+      "subtask": 0,
+      "op": "nav",
+      "target": "FloorLamp|-05.65|+00.01|+08.53",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 0,
+      "op": "toggleoff",
+      "target": "FloorLamp|-05.65|+00.01|+08.53",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 0,
+      "task_type": "toggle_object_off",
+      "goal_s": 1,
+      "goal_ts": 1,
+      "ok": true
+    },
+    {
+      "subtask": 1,
+      "op": "nav",
+      "target": "Watch|-02.88|+00.78|+02.06",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 1,
+      "op": "pick",
+      "target": "Watch|-02.88|+00.78|+02.06",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 1,
+      "op": "nav",
+      "target": "SideTable|-00.53|+00.66|+08.52",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 1,
+      "op": "put",
+      "target": "SideTable|-00.53|+00.66|+08.52",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 1,
+      "task_type": "pick_and_place_simple",
+      "goal_s": 1,
+      "goal_ts": 1,
+      "ok": true
+    },
+    {
+      "subtask": 2,
+      "op": "nav",
+      "target": "RemoteControl|-03.71|+00.78|+02.22",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 2,
+      "op": "pick",
+      "target": "RemoteControl|-03.71|+00.78|+02.22",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 2,
+      "op": "nav",
+      "target": "CoffeeTable|-03.24|+00.01|+06.60",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 2,
+      "op": "put",
+      "target": "CoffeeTable|-03.24|+00.01|+06.60",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 2,
+      "task_type": "pick_and_place_simple",
+      "goal_s": 1,
+      "goal_ts": 1,
+      "ok": true
+    },
+    {
+      "subtask": 3,
+      "op": "nav",
+      "target": "KeyChain|-00.69|+00.68|+08.43",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 3,
+      "op": "pick",
+      "target": "KeyChain|-00.69|+00.68|+08.43",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 3,
+      "op": "nav",
+      "target": "DiningTable|-02.90|+00.01|+02.23",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 3,
+      "op": "put",
+      "target": "DiningTable|-02.90|+00.01|+02.23",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 3,
+      "task_type": "pick_and_place_simple",
+      "goal_s": 1,
+      "goal_ts": 1,
+      "ok": true
+    },
+    {
+      "subtask": 4,
+      "op": "nav",
+      "target": "CreditCard|-02.60|+00.78|+01.91",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 4,
+      "op": "pick",
+      "target": "CreditCard|-02.60|+00.78|+01.91",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 4,
+      "op": "nav",
+      "target": "SideTable|-00.53|+00.66|+08.52",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 4,
+      "op": "put",
+      "target": "SideTable|-00.53|+00.66|+08.52",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "subtask": 4,
+      "task_type": "pick_and_place_simple",
+      "goal_s": 1,
+      "goal_ts": 1,
+      "ok": true
+    }
+  ],
+  "high_pddl": [
+    {
+      "high_idx": 0,
+      "discrete_action": {
+        "action": "End",
+        "args": []
+      },
+      "planner_action": {
+        "action": "End",
+        "value": 1
+      }
+    }
+  ],
+  "low_actions": [],
+  "images": []
+}

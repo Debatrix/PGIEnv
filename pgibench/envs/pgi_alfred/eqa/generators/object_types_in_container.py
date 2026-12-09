@@ -13,7 +13,7 @@ from pgibench.envs.pgi_alfred.eqa.thor_tracker import ThorTracker
 from pgibench.envs.pgi_alfred.eqa.utils import (
     get_options_list, select_distractors, has_sequential_number,
     format_question_metadata, create_question_dict, get_object_loc_desc,
-    get_objects_in_container)
+    get_objects_in_container, strip_leading_article, step_phrase)
 
 
 # Decorator to mark functions as EQA generators
@@ -180,7 +180,7 @@ def generate_obj_types_in_container_initial(
 
     # Select random template and format question
     template = rng.choice(generate_obj_types_in_container_initial.templates)
-    question_text = template.format(RE_obj=container_loc_desc)
+    question_text = template.format(RE_obj=strip_leading_article(container_loc_desc))
 
     # Collect evidence
     container_state = tracker.get_object_state_at_step(container_id,
@@ -299,7 +299,7 @@ def generate_obj_types_in_container_current(
 
     # Select random template and format question
     template = rng.choice(generate_obj_types_in_container_current.templates)
-    question_text = template.format(RE_obj=container_loc_desc)
+    question_text = template.format(RE_obj=strip_leading_article(container_loc_desc))
 
     # Collect evidence
     container_state = tracker.get_object_state_at_step(container_id,
@@ -353,10 +353,10 @@ def generate_obj_types_in_container_current(
     question_id="obj_types_in_container_n_steps_ago",
     question_type="multi_choice",
     templates=[
-        "{n} steps ago, which types of objects were inside the {RE_obj}?",
-        "{n} steps ago, what objects could be found in the {RE_obj}?",
+        "{n} ago, which types of objects were inside the {RE_obj}?",
+        "{n} ago, what objects could be found in the {RE_obj}?",
         "Select all object types present in the {RE_obj} {n} steps back.",
-        "Which items did the {RE_obj} contain {n} steps ago?"
+        "Which items did the {RE_obj} contain {n} ago?"
     ],
     description="Object types inside a container n steps ago.")
 def generate_obj_types_in_container_n_steps_ago(
@@ -425,7 +425,7 @@ def generate_obj_types_in_container_n_steps_ago(
     # Select random template and format question
     template = rng.choice(
         generate_obj_types_in_container_n_steps_ago.templates)
-    question_text = template.format(n=n, RE_obj=container_loc_desc)
+    question_text = template.format(n=step_phrase(n), RE_obj=strip_leading_article(container_loc_desc))
 
     # Collect evidence
     container_state = tracker.get_object_state_at_step(container_id,
@@ -546,7 +546,7 @@ def generate_obj_types_in_container_random_t(
 
     # Select random template and format question
     template = rng.choice(generate_obj_types_in_container_random_t.templates)
-    question_text = template.format(t=t, RE_obj=container_loc_desc)
+    question_text = template.format(t=t, RE_obj=strip_leading_article(container_loc_desc))
 
     # Collect evidence
     container_state = tracker.get_object_state_at_step(container_id,

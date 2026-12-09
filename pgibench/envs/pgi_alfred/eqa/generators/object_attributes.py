@@ -13,7 +13,7 @@ from pgibench.envs.pgi_alfred.eqa.thor_tracker import ThorTracker
 from pgibench.envs.pgi_alfred.eqa.utils import (
     get_options_list, select_distractors, has_sequential_number,
     format_question_metadata, create_question_dict, get_object_loc_desc,
-    get_object_property_state, get_seen_objects)
+    get_object_property_state, get_seen_objects, step_phrase)
 
 
 # Decorator to mark functions as EQA generators
@@ -242,9 +242,9 @@ def generate_obj_property_current(
 @eqa_generator(question_id="obj_property_n_steps_ago",
                question_type="single_choice",
                templates=[
-                   "What was the state of {obj} {n} steps ago?",
-                   "{n} steps ago, what was the status of {obj}",
-                   "Describe the state of {obj} {n} steps before now."
+                   "What was the state of {obj} {n} ago?",
+                   "{n} ago, what was the status of {obj}?",
+                   "Describe the state of {obj} {n} before now."
                ],
                description="Object property state n steps ago.")
 def generate_obj_property_n_steps_ago(
@@ -306,7 +306,7 @@ def generate_obj_property_n_steps_ago(
 
     # Select random template and format question
     template = rng.choice(generate_obj_property_n_steps_ago.templates)
-    question_text = template.format(n=n, obj=obj_loc_desc)
+    question_text = template.format(n=step_phrase(n), obj=obj_loc_desc)
 
     # Collect evidence
     obj_state = tracker.get_object_state_at_step(obj_id, target_timestep)

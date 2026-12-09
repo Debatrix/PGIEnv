@@ -47,12 +47,13 @@ python -m pgibench.human_eval.server --config pgibench/configs/human_eval.yaml
 
 - `pgibench/configs/config.yaml` — Base (all null)
 - `pgibench/configs/pgi-alf.yaml` — AI2-THOR defaults
-- CLI overrides: `python -m pgibench.main env=pgi-alf model_name=X eval_sets="['short_simple']"`
+- CLI overrides: `python -m pgibench.main env=pgi-alf model_name=X eval_sets="['examples']"`
 
 ## Evaluation Subsets
 
 Eval sets live in `pgibench/envs/pgi_alfred/data/tasks/<eval_set>/`; the default
-configuration uses `short_simple`, `short_hard`, `long_simple`, `long_hard`.
+configuration uses `examples` (84 curated tasks that double as authoring
+references for new tasks).
 
 ## Dev Constraints
 

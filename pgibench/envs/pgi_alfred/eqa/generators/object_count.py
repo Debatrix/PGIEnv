@@ -13,7 +13,8 @@ from pgibench.envs.pgi_alfred.eqa.thor_tracker import ThorTracker
 from pgibench.envs.pgi_alfred.eqa.utils import (
     get_options_list, has_sequential_number, format_question_metadata,
     create_question_dict, get_object_loc_desc, get_objects_in_container,
-    get_objects_by_type, generate_count_distractors)
+    get_objects_by_type, generate_count_distractors, strip_leading_article,
+    step_phrase, pluralize_type)
 
 
 # Decorator to mark functions as EQA generators
@@ -162,7 +163,7 @@ def generate_obj_count_in_container_initial(
 
     # Select random template and format question
     template = rng.choice(generate_obj_count_in_container_initial.templates)
-    question_text = template.format(RE_obj=container_loc_desc)
+    question_text = template.format(RE_obj=strip_leading_article(container_loc_desc))
 
     # Collect evidence
     container_state = tracker.get_object_state_at_step(container_id,
@@ -252,7 +253,7 @@ def generate_obj_count_in_container_current(
 
     # Select random template and format question
     template = rng.choice(generate_obj_count_in_container_current.templates)
-    question_text = template.format(RE_obj=container_loc_desc)
+    question_text = template.format(RE_obj=strip_leading_article(container_loc_desc))
 
     # Collect evidence
     container_state = tracker.get_object_state_at_step(container_id,
@@ -287,9 +288,9 @@ def generate_obj_count_in_container_current(
     question_id="obj_count_in_container_n_steps_ago",
     question_type="single_choice",
     templates=[
-        "How many objects were inside the {RE_obj} {n} steps ago?",
-        "{n} steps ago, how many items were contained within the {RE_obj}?",
-        "What was the number of objects in the {RE_obj} {n} steps before now?"
+        "How many objects were inside the {RE_obj} {n} ago?",
+        "{n} ago, how many items were contained within the {RE_obj}?",
+        "What was the number of objects in the {RE_obj} {n} before now?"
     ],
     description="Object count in container n steps ago.")
 def generate_obj_count_in_container_n_steps_ago(
@@ -349,7 +350,7 @@ def generate_obj_count_in_container_n_steps_ago(
     # Select random template and format question
     template = rng.choice(
         generate_obj_count_in_container_n_steps_ago.templates)
-    question_text = template.format(n=n, RE_obj=container_loc_desc)
+    question_text = template.format(n=step_phrase(n), RE_obj=strip_leading_article(container_loc_desc))
 
     # Collect evidence
     container_state = tracker.get_object_state_at_step(container_id,
@@ -442,7 +443,7 @@ def generate_obj_count_in_container_random_t(
 
     # Select random template and format question
     template = rng.choice(generate_obj_count_in_container_random_t.templates)
-    question_text = template.format(t=t, RE_obj=container_loc_desc)
+    question_text = template.format(t=t, RE_obj=strip_leading_article(container_loc_desc))
 
     # Collect evidence
     container_state = tracker.get_object_state_at_step(container_id,
@@ -535,7 +536,7 @@ def generate_obj_count_in_scene_current(
 
     # Select random template and format question
     template = rng.choice(generate_obj_count_in_scene_current.templates)
-    question_text = template.format(obj=obj_type.lower())
+    question_text = template.format(obj=pluralize_type(obj_type.lower()))
 
     # Collect evidence
     evidence = {

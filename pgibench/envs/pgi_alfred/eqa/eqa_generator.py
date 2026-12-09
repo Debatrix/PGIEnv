@@ -128,39 +128,34 @@ class EQAGenerator:
 
         for _ in range(max_attempts):
             generator = rng.choice(generators_list)
-            try:
-                question = generator(tracker=self.tracker,
-                                     constants=self.constants,
-                                     timestep=timestep,
-                                     rng=rng)
+            question = generator(tracker=self.tracker,
+                                 constants=self.constants,
+                                 timestep=timestep,
+                                 rng=rng)
 
-                if question is not None:
-                    # Validate question structure
-                    if not validate_question_dict(question):
-                        continue
+            if question is not None:
+                # Validate question structure
+                if not validate_question_dict(question):
+                    continue
 
-                    # Add unique sequence ID
-                    self.question_counter += 1
-                    base_id = question['metadata'].get('question_type',
-                                                       'unknown')
-                    question['id'] = f"{base_id}_{self.question_counter:03d}"
+                # Add unique sequence ID
+                self.question_counter += 1
+                base_id = question['metadata'].get('question_type',
+                                                   'unknown')
+                question['id'] = f"{base_id}_{self.question_counter:03d}"
 
-                    # Shuffle options if requested
-                    if shuffle_opts and question['metadata'][
-                            'question_type'] == 'single_choice':
-                        options, label_mapping = shuffle_options(
-                            question['options'], rng)
-                        question['options'] = options
-                        question['correct_answer'] = label_mapping[
-                            question['correct_answer']]
+                # Shuffle options if requested
+                if shuffle_opts and question['metadata'][
+                        'question_type'] == 'single_choice':
+                    options, label_mapping = shuffle_options(
+                        question['options'], rng)
+                    question['options'] = options
+                    question['correct_answer'] = label_mapping[
+                        question['correct_answer']]
 
-                    # Store and return
-                    self.generated_questions.append(question)
-                    return question
-
-            except Exception as e:
-                # Silently skip generators that raise exceptions
-                continue
+                # Store and return
+                self.generated_questions.append(question)
+                return question
 
         return None
 
@@ -183,19 +178,25 @@ class EQAGenerator:
         """
         # rng = random.Random(seed)
         questions = []
+        # A batch must not contain the same question text twice: the small
+        # candidate pools easily re-draw identical questions otherwise.
+        seen_texts = set()
         if specific:
             # Generate specific questions for each registered generator
             for question_id in self.get_registered_generators():
                 _num, _attempts, _max_attempts = 0, 0, 10 * num_questions
                 while _num < num_questions:
                     _attempts += 1
-                    q_seed = None if seed is None else seed + len(questions)
+                    q_seed = None if seed is None else seed + _attempts
                     question = self.generate_specific_question(
                         question_id=question_id,
                         timestep=None,
                         seed=q_seed,
                         shuffle_opts=shuffle_opts)
                     if question:
+                        if question['question_text'] in seen_texts:
+                            continue
+                        seen_texts.add(question['question_text'])
                         questions.append(question)
                         _num += 1
                     if _attempts > _max_attempts:
@@ -211,11 +212,14 @@ class EQAGenerator:
                     seed=q_seed,
                     shuffle_opts=shuffle_opts)
                 if question:
+                    if question['question_text'] in seen_texts:
+                        continue
+                    seen_texts.add(question['question_text'])
                     questions.append(question)
                 if _attempts > _max_attempts:
                     break
 
-        if question is not None and len(question) > 0:
+        if questions:
             random.shuffle(questions)
 
         return questions
@@ -247,31 +251,27 @@ class EQAGenerator:
         if timestep is None:
             timestep = self.tracker.current_timestep
 
-        try:
-            question = generator(tracker=self.tracker,
-                                 constants=self.constants,
-                                 timestep=timestep,
-                                 rng=rng)
+        question = generator(tracker=self.tracker,
+                             constants=self.constants,
+                             timestep=timestep,
+                             rng=rng)
 
-            if question is not None and validate_question_dict(question):
-                # Add unique sequence ID
-                self.question_counter += 1
-                question['id'] = f"{question_id}_{self.question_counter:03d}"
+        if question is not None and validate_question_dict(question):
+            # Add unique sequence ID
+            self.question_counter += 1
+            question['id'] = f"{question_id}_{self.question_counter:03d}"
 
-                # Shuffle options if requested
-                if shuffle_opts and question['metadata'][
-                        'question_type'] == 'single_choice':
-                    options, label_mapping = shuffle_options(
-                        question['options'], rng)
-                    question['options'] = options
-                    question['correct_answer'] = label_mapping[
-                        question['correct_answer']]
+            # Shuffle options if requested
+            if shuffle_opts and question['metadata'][
+                    'question_type'] == 'single_choice':
+                options, label_mapping = shuffle_options(
+                    question['options'], rng)
+                question['options'] = options
+                question['correct_answer'] = label_mapping[
+                    question['correct_answer']]
 
-                self.generated_questions.append(question)
-                return question
-
-        except Exception:
-            pass
+            self.generated_questions.append(question)
+            return question
 
         return None
 
